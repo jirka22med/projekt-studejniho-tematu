@@ -110,6 +110,35 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
  html[data-theme="lcars"] .pager-info{font-family:var(--lcars-font);text-transform:uppercase;letter-spacing:.08em;color:#ffcc99}
  html[data-theme="lcars"] footer{color:#cc99cc}
 }
+/* ===== Skrývání lišt: horní, spodní a režim "Jen obsah" ===== */
+@media(min-width:851px){.pager{position:relative;margin-top:34px}}
+@media screen{
+ header{position:relative}
+ header h1{padding-right:48px}
+ .bar-toggle{position:absolute;top:14px;right:max(16px,calc((100% - 1120px)/2));width:34px;height:34px;padding:0;border:0;border-radius:8px;background:#ffffff2e;color:#fff;font-size:.9rem;font-weight:700;cursor:pointer}
+ .bar-toggle:hover{background:#ffffff4d}
+ .pager-tab,.focus-exit{height:30px;padding:0 16px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--bar-bg);color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer}
+ .pager-tab{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap}
+ .focus-exit{display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:60;padding-bottom:env(safe-area-inset-bottom,0px);height:calc(30px + env(safe-area-inset-bottom,0px));opacity:.9;white-space:nowrap}
+ .pager-tab:hover,.focus-exit:hover{color:var(--blue)}
+
+ html.top-collapsed header{padding-top:10px;padding-bottom:10px}
+ html.top-collapsed header h1{font-size:1.05rem;margin:0;line-height:34px}
+ html.top-collapsed header p{display:none}
+ html.top-collapsed header .bar-toggle{top:10px}
+ html.top-collapsed .actions{display:none}
+
+ html.bottom-collapsed .pager{padding:0;border:0;box-shadow:none;background:transparent;min-height:0}
+ html.bottom-collapsed .pager>:not(.pager-tab){display:none}
+
+ html.focus-mode header,html.focus-mode .actions,html.focus-mode nav,html.focus-mode footer,html.focus-mode .pager{display:none}
+ html.focus-mode .wrap{grid-template-columns:1fr;margin-top:14px;padding-bottom:46px}
+ html.focus-mode .focus-exit{display:block}
+
+ html[data-theme="lcars"] .bar-toggle{background:#ff9c00;color:#000;border-radius:999px}
+ html[data-theme="lcars"].top-collapsed header{border-left-width:24px;border-bottom-width:8px;border-bottom-left-radius:26px}
+ html[data-theme="lcars"] .pager-tab,html[data-theme="lcars"] .focus-exit{background:#ff9c00;color:#000;border:0;font-family:var(--lcars-font);text-transform:uppercase;letter-spacing:.06em}
+}
 @page{size:A4;margin:15mm 16mm 16mm}
 @media print{
  body{background:white;font:9.5pt/1.38 Georgia,"Times New Roman",serif;color:#111}
@@ -121,6 +150,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
  .question:first-of-type{break-before:page}
  .js-pages .question{display:block!important;animation:none!important}
  .pager{display:none!important}
+ #topToggle,#focusExit{display:none!important}
  .qhead{margin-bottom:8pt;padding-bottom:6pt}.question h2{font-size:16pt}.question h3{font-size:10.5pt;margin:9pt 0 3pt}
  .question p{margin:3pt 0}.question ul,.question ol{margin:3pt 0;padding-left:17pt}.question li{margin:1pt 0}
  .work{padding:7pt 10pt;margin-top:8pt;background:#f4f4f4!important;border-left:3pt solid #999;break-inside:avoid}
@@ -128,12 +158,13 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
  a{color:inherit;text-decoration:none}
 }
 </style>
-<script>document.documentElement.className+=" js-pages";try{var t=localStorage.getItem("zednikTheme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}if(t==="dark"||t==="lcars"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
+<script>document.documentElement.className+=" js-pages";try{var t=localStorage.getItem("zednikTheme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}if(t==="dark"||t==="lcars"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}try{var b=JSON.parse(localStorage.getItem("zednikBars")||"null");if(b&&b.top){document.documentElement.className+=" top-collapsed"}if(b&&b.bottom){document.documentElement.className+=" bottom-collapsed"}}catch(e){}</script>
 </head>
 <body>
 <header>
 <h1>Zedník – Zednické práce 1</h1>
 <p>Studijní materiál k závěrečným zkouškám. Patnáct vypracovaných okruhů včetně otázek ze světa práce. Připraveno pro čtení na mobilu, počítači i tisk na papír A4.</p>
+<button class="bar-toggle" id="topToggle" type="button" aria-expanded="true" title="Skrýt horní lištu">▲</button>
 </header>
 <div class="wrap">
 <nav aria-label="Navigace otázkami">
@@ -152,6 +183,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 <button class="btn" onclick="window.print()">Vytisknout celý materiál / uložit jako PDF</button>
 <button class="btn secondary" onclick="document.querySelectorAll('.question').forEach(x=>x.open=true);window.print()">Tisk – všech 15 okruhů</button>
 <div class="actions-right">
+<button class="btn secondary" id="focusBtn" type="button" title="Skrýt všechny lišty a nechat jen obsah">📖 Jen obsah</button>
 <button class="btn secondary" id="themeBtn" type="button">☀ Světlé</button>
 <button class="btn secondary" id="fsBtn" type="button" hidden aria-pressed="false">⛶ Celá obrazovka</button>
 <button class="btn" id="installBtn" type="button" hidden>📲 Nainstalovat</button>
@@ -458,10 +490,12 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 <p>Důležité je znát výši mzdy, zda jde o hrubou nebo čistou částku, termín výplaty, případné prémie a příplatky. Ověřím si, zda dostanu písemnou pracovní smlouvu, na jakou dobu se uzavírá, jaká bude zkušební doba a místo výkonu práce. Zeptám se také na pracovní oděv, obuv, ochranné pomůcky, nářadí, dopravu na stavbu, stravování a případné ubytování. U stavební práce je zásadní zaškolení BOZP, zdravotní prohlídka, pokud je vyžadována, a jasné pokyny pro bezpečný výkon práce. Před podpisem si smlouvu v klidu přečtu a požádám o vysvětlení nejasných bodů. Kopii podepsaných dokumentů si ponechám.</p></div>
 </section>
 <div class="pager" aria-label="Přepínání stránek">
+<button class="pager-tab" id="barToggle" type="button" aria-expanded="true" title="Skrýt spodní lištu">▾ Skrýt</button>
 <button class="btn secondary" id="prevBtn" type="button">← Předchozí</button>
 <div class="pager-info"><span id="pageInfo"></span><div class="small swipe-hint">Listuj přejetím prstu doleva / doprava</div></div>
 <button class="btn" id="nextBtn" type="button">Další →</button>
 </div>
+<button class="focus-exit" id="focusExit" type="button" title="Zobrazit všechny lišty (Esc)">▴ Zobrazit vše</button>
 <footer>Studijní podklad pro obor Zedník – Zednické práce 1 · Vytvořeno jako samostatný HTML5 soubor<span id="offlineBadge" hidden> · ✔ K dispozici offline</span></footer>
 </main>
 </div>
@@ -605,6 +639,37 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
    .then(function(){var b=document.getElementById('offlineBadge');if(b){b.hidden=false;}})
    .catch(function(){});
  }
+
+ /* Skrývání lišt: horní, spodní, režim "Jen obsah" */
+ var rootEl=document.documentElement;
+ var topToggle=document.getElementById('topToggle');
+ var barToggle=document.getElementById('barToggle');
+ var focusBtn=document.getElementById('focusBtn');
+ var focusExit=document.getElementById('focusExit');
+ function saveBars(){
+  try{localStorage.setItem('zednikBars',JSON.stringify({
+   top:rootEl.classList.contains('top-collapsed'),
+   bottom:rootEl.classList.contains('bottom-collapsed')
+  }));}catch(e){}
+ }
+ function renderBars(){
+  var t=rootEl.classList.contains('top-collapsed'),b=rootEl.classList.contains('bottom-collapsed');
+  topToggle.textContent=t?'▼':'▲';
+  topToggle.setAttribute('aria-expanded',t?'false':'true');
+  topToggle.title=t?'Zobrazit horní lištu':'Skrýt horní lištu';
+  barToggle.textContent=b?'▴ Ovládání':'▾ Skrýt';
+  barToggle.setAttribute('aria-expanded',b?'false':'true');
+  barToggle.title=b?'Zobrazit spodní lištu':'Skrýt spodní lištu';
+ }
+ topToggle.addEventListener('click',function(){rootEl.classList.toggle('top-collapsed');renderBars();saveBars();});
+ barToggle.addEventListener('click',function(){rootEl.classList.toggle('bottom-collapsed');renderBars();saveBars();});
+ function setFocus(on){rootEl.classList.toggle('focus-mode',on);}
+ focusBtn.addEventListener('click',function(){setFocus(true);});
+ focusExit.addEventListener('click',function(){setFocus(false);});
+ document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&rootEl.classList.contains('focus-mode')){setFocus(false);}
+ });
+ renderBars();
 
  /* Sklápěcí panel s obsahem */
  var wrap=document.querySelector('.wrap');
