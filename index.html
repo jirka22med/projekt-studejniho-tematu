@@ -31,6 +31,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
 .pager .btn{min-width:130px}.pager .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
 .pager-info{flex:1;text-align:center;color:var(--muted);font-weight:650}
+.fs-btn{margin-left:auto}
 .swipe-hint{display:none;font-weight:400}
 @media(hover:none){.swipe-hint{display:block}}
 @media(max-width:560px){.pager .btn{min-width:0;padding:12px 14px}}
@@ -76,6 +77,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 <div class="actions">
 <button class="btn" onclick="window.print()">Vytisknout celý materiál / uložit jako PDF</button>
 <button class="btn secondary" onclick="document.querySelectorAll('.question').forEach(x=>x.open=true);window.print()">Tisk – všech 15 okruhů</button>
+<button class="btn secondary fs-btn" id="fsBtn" type="button" hidden aria-pressed="false">⛶ Celá obrazovka</button>
 </div>
 <section class="intro" id="uvod">
 <h2>Jak s materiálem pracovat</h2>
@@ -460,6 +462,28 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
    go(cur+(dx<0?1:-1));
   }
  },{passive:true});
+
+ /* Celoobrazovkový režim */
+ var fsBtn=document.getElementById('fsBtn');
+ var de=document.documentElement;
+ var reqFs=de.requestFullscreen||de.webkitRequestFullscreen;
+ var exitFs=document.exitFullscreen||document.webkitExitFullscreen;
+ function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement;}
+ if(fsBtn&&reqFs&&exitFs){
+  fsBtn.hidden=false;
+  fsBtn.addEventListener('click',function(){
+   try{
+    if(fsEl()){exitFs.call(document);}else{reqFs.call(de);}
+   }catch(e){}
+  });
+  var fsSync=function(){
+   var on=!!fsEl();
+   fsBtn.textContent=on?'✕ Zavřít celou obrazovku':'⛶ Celá obrazovka';
+   fsBtn.setAttribute('aria-pressed',on?'true':'false');
+  };
+  document.addEventListener('fullscreenchange',fsSync);
+  document.addEventListener('webkitfullscreenchange',fsSync);
+ }
 
  show(idxFromHash(),false);
 })();
