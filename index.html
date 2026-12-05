@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Studijní materiál k závěrečným zkouškám oboru Zedník – Zednické práce 1.">
+<title>Zedník – Závěrečné zkoušky | Studijní materiál</title>
+<style>
+:root{--ink:#202832;--muted:#586575;--blue:#174a70;--pale:#eaf1f6;--line:#d7e0e7;--gold:#e5a83b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef2f5;color:var(--ink);font:16px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:linear-gradient(125deg,#123b5a,#24658c);color:white;padding:34px max(22px,calc((100% - 1120px)/2))}
+header h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:0 0 12px}header p{max-width:780px;margin:0;color:#e5f0f7}
+.wrap{max-width:1120px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+nav{align-self:start;position:sticky;top:14px;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 28px);overflow:auto}
+nav h2{font-size:1.05rem;margin:0 0 10px;color:var(--blue)}nav a{display:block;color:#30465a;text-decoration:none;padding:7px 9px;border-radius:7px;font-size:.91rem;line-height:1.35}nav a:hover,nav a:focus{background:var(--pale);color:var(--blue)}
+main{min-width:0}.intro,.question{background:white;border:1px solid var(--line);border-radius:14px;padding:25px 30px;margin-bottom:20px;box-shadow:0 3px 14px #18364a0a}
+.intro h2{margin-top:0;color:var(--blue)}.question{scroll-margin-top:16px;min-height:1050px;position:relative}
+.qhead{border-bottom:2px solid var(--blue);padding-bottom:12px;margin-bottom:15px}.qnum{color:var(--blue);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}.question h2{font-size:1.55rem;line-height:1.2;margin:5px 0 8px;color:#183e59}
+.question h3{font-size:1.05rem;color:var(--blue);margin:18px 0 6px}.question p{margin:7px 0}.question ul,.question ol{padding-left:22px;margin:7px 0}.question li{margin:3px 0}.work{background:#f2f6f9;border-left:4px solid var(--gold);padding:12px 16px;margin-top:18px}.work h3{margin-top:0;color:#78500d}.tip{background:#fff8e9;border:1px solid #f1dfb8;padding:10px 13px;border-radius:8px;margin:12px 0}.small{font-size:.88rem;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:#e5edf3;color:#23445d}.btn:hover{filter:brightness(1.08)}
+footer{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:2px}nav h2{grid-column:1/-1}}
+@media(max-width:560px){header{padding:26px 18px}.intro,.question{padding:19px 17px}.question{min-height:0}nav{grid-template-columns:1fr}}
+/* ===== Stránkování: jedna otázka = jedna stránka ===== */
+main{scroll-margin-top:14px}
+nav a.active{background:var(--blue);color:#fff;font-weight:650}
+.js-pages .intro:not(.active),.js-pages .question:not(.active){display:none}
+.js-pages .question{min-height:0}
+.js-pages .intro.active,.js-pages .question.active{animation:pgIn .25s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
+.pager .btn{min-width:130px}.pager .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
+.pager-info{flex:1;text-align:center;color:var(--muted);font-weight:650}
+.swipe-hint{display:none;font-weight:400}
+@media(hover:none){.swipe-hint{display:block}}
+@media(max-width:560px){.pager .btn{min-width:0;padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){.js-pages .intro.active,.js-pages .question.active{animation:none}}
+@page{size:A4;margin:15mm 16mm 16mm}
+@media print{
+ body{background:white;font:9.5pt/1.38 Georgia,"Times New Roman",serif;color:#111}
+ header{background:white;color:#111;padding:0 0 8mm;border-bottom:1.5pt solid #234b67}
+ header h1{font-size:21pt;color:#173f5a}header p{color:#333;font-size:9pt}
+ .wrap{display:block;max-width:none;margin:0;padding:0}
+ nav,.intro,.actions,footer{display:none!important}
+ .question{border:0;border-radius:0;box-shadow:none;padding:0;margin:0;min-height:0;break-before:page;page-break-before:always}
+ .question:first-of-type{break-before:page}
+ .js-pages .question{display:block!important;animation:none!important}
+ .pager{display:none!important}
+ .qhead{margin-bottom:8pt;padding-bottom:6pt}.question h2{font-size:16pt}.question h3{font-size:10.5pt;margin:9pt 0 3pt}
+ .question p{margin:3pt 0}.question ul,.question ol{margin:3pt 0;padding-left:17pt}.question li{margin:1pt 0}
+ .work{padding:7pt 10pt;margin-top:8pt;background:#f4f4f4!important;border-left:3pt solid #999;break-inside:avoid}
+ .tip{padding:6pt 8pt;margin:6pt 0;background:#f7f7f7!important;border:1px solid #ccc}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+<script>document.documentElement.className+=" js-pages"</script>
+</head>
+<body>
+<header>
+<h1>Zedník – Zednické práce 1</h1>
+<p>Studijní materiál k závěrečným zkouškám. Patnáct vypracovaných okruhů včetně otázek ze světa práce. Připraveno pro čtení na mobilu, počítači i tisk na papír A4.</p>
+</header>
+<div class="wrap">
+<nav aria-label="Navigace otázkami">
+<h2>Obsah – 15 otázek</h2>
+<a href="#uvod">Úvod</a><a href="#q1">1. Cihlené zdivo</a><a href="#q2">2. Tepelné izolace</a>
+<a href="#q3">3. Komíny</a><a href="#q4">4. Lešení</a>
+<a href="#q5">5. Základy a zemní práce</a><a href="#q6">6. Beton</a>
+<a href="#q7">7. Hydroizolace</a><a href="#q8">8. Příčky</a>
+<a href="#q9">9. Osazování výplní otvorů</a><a href="#q10">10. Stropy</a>
+<a href="#q11">11. Omítky</a><a href="#q12">12. Schodiště</a>
+<a href="#q13">13. Stavební materiály</a><a href="#q14">14. Obklady a podlahy</a>
+<a href="#q15">15. Převislé konstrukce</a>
+</nav>
+<main>
+<div class="actions">
+<button class="btn" onclick="window.print()">Vytisknout celý materiál / uložit jako PDF</button>
+<button class="btn secondary" onclick="document.querySelectorAll('.question').forEach(x=>x.open=true);window.print()">Tisk – všech 15 okruhů</button>
+</div>
+<section class="intro" id="uvod">
+<h2>Jak s materiálem pracovat</h2>
+<p>Každý očíslovaný okruh obsahuje odbornou část a otázku ze světa práce. Text je napsaný jako podklad k ústní zkoušce: nejprve vysvětluje pojmy, potom materiály, části konstrukce a pracovní postup. Při odpovědi je vhodné mluvit vlastními slovy a uvést také příklad z praxe.</p>
+<p><strong>Upozornění k rozměrům a předpisům:</strong> Uvedené rozměry cihel a spotřeby jsou běžné orientační hodnoty pro tradiční zdění. Konkrétní výrobky, skladby a bezpečnostní požadavky se vždy řídí projektovou dokumentací, technickými listy výrobce, platnými normami a pokyny stavbyvedoucího. Materiál slouží ke studiu, nenahrazuje projekt ani odborné školení.</p>
+</section>
+
+<section class="question" id="q1">
+<div class="qhead"><div class="qnum">Otázka 1 · Odborná část</div><h2>Cihlené zdivo – nářadí, rozměry, spotřeba a vazby</h2></div>
+<h3>1. Význam a druhy cihelného zdiva</h3>
+<p>Cihelné zdivo je zděná konstrukce vytvořená z pálených zdicích prvků spojených maltou, případně z broušených bloků spojovaných tenkovrstvou maltou nebo pěnou podle systému výrobce. Používá se na nosné obvodové a vnitřní stěny, příčky, pilíře, komíny a další konstrukce. Zdivo přenáší zatížení vlastní tíhou, stropy, střechou a užitným zatížením do základů. Současně může oddělovat prostory, chránit před počasím, hlukem a požárem.</p>
+<p>Podle funkce rozlišujeme zdivo nosné a nenosné, podle polohy obvodové a vnitřní, podle materiálu plné cihelné, z děrovaných cihel a keramických bloků. Zdicí prvky se vyrábějí v různých pevnostech, rozměrech a tepelněizolačních vlastnostech.</p>
+<h3>2. Zednické nářadí a pomůcky</h3>
+<ul><li><strong>Zednická lžíce:</strong> nabírání, nanášení a roztírání malty; používá se také menší spárovací lžíce.</li><li><strong>Zednická naběračka a vědro:</strong> přenášení malty a vody.</li><li><strong>Vodováha:</strong> kontrola vodorovnosti a svislosti; olovnice kontroluje svislý směr.</li><li><strong>Zednická šňůra:</strong> vede rovinu líce zdiva mezi rohovými body.</li><li><strong>Metr, skládací metr, úhelník:</strong> měření délek, výšek a pravých úhlů.</li><li><strong>Pravítko, lať a stahovací lať:</strong> kontrola rovinnosti.</li><li><strong>Kladívko, gumová palička, sekáč:</strong> úprava a usazení zdicích prvků.</li><li><strong>Míchačka, míchadlo, lopata, kolečko:</strong> příprava a doprava malty.</li><li><strong>Řezačka nebo pila na zdivo:</strong> přesné řezání bloků; při řezání se používá ochrana očí a dýchacích cest.</li></ul>
+<h3>3. Rozměry cihel a tloušťky zdiva</h3>
+<p>Tradiční plná pálená cihla má jmenovitý rozměr přibližně <strong>290 × 140 × 65 mm</strong> (délka × šířka × výška). Ve starších stavbách se setkáme také s rozměry přibližně 250 × 120 × 65 mm. Moderní keramické bloky mají větší formáty, například délku kolem 250–500 mm, výšku přibližně 238–249 mm a šířku podle požadované tloušťky stěny. Přesný rozměr se vždy ověřuje u výrobce.</p>
+<p>Tradiční tloušťky zdiva se odvozují od rozměru prvku: přibližně 140 mm na šířku cihly, 290 mm na délku cihly, případně 440 mm a více u silnějších stěn. Skutečná tloušťka zahrnuje i omítky. U moderních bloků se používají systémové tloušťky například 300, 380, 440 nebo 500 mm.</p>
+<h3>4. Orientační spotřeba na 1 m³ zdiva</h3>
+<p>Spotřeba závisí na formátu cihel, tloušťce spár, vazbě a technologii zdění. U tradiční plné cihly 290 × 140 × 65 mm se běžně počítá přibližně <strong>400–420 kusů na 1 m³ zdiva</strong> a zhruba 0,25–0,30 m³ zdicí malty. Jde o orientační školní hodnotu; skutečná spotřeba se stanoví podle konkrétního formátu a výkazu výrobce. U velkoformátových dutinových bloků je počet kusů výrazně menší a malty se spotřebuje jinak.</p>
+<h3>5. Vazby cihelného zdiva</h3>
+<p>Vazba znamená pravidelné převazování svislých spár, aby spáry jednotlivých vrstev neležely nad sebou. Tím se zvyšuje soudržnost a rovnoměrné přenášení zatížení. Základními způsoby jsou <strong>běhounová vazba</strong> (v líci jsou vidět delší strany cihel), <strong>vazáková vazba</strong> (v líci jsou vidět kratší strany) a kombinované vazby. U tradičního zdiva se svislé spáry převazují zpravidla alespoň o čtvrtinu až polovinu délky prvku podle pravidel dané vazby. Rohy a napojení stěn se převazují tak, aby konstrukce byla provázaná. U systémových bloků se dodržuje předepsaný modul a způsob napojení.</p>
+<h3>6. Základní pracovní postup</h3>
+<ol><li>Zkontroluji podklad, výškové úrovně, rozměry a hydroizolaci.</li><li>Vyměřím rohy a založím první řadu do vyrovnávací malty; její přesnost je zásadní.</li><li>Natáhnu šňůru, nanáším maltu podle systému a ukládám prvky ve správné vazbě.</li><li>Průběžně kontroluji vodorovnost, svislost, rovinnost, tloušťku spár a rozměry otvorů.</li><li>Napojení, rohy, ostění a překlady provedu podle projektu a systémových detailů.</li><li>Zdivo chráním před deštěm, mrazem, rychlým vysycháním a mechanickým poškozením.</li></ol>
+<div class="work"><h3>Otázka ze světa práce: Hygienické a bezpečnostní předpisy – co musím dodržovat a proč?</h3>
+<p>Na stavbě musím dodržovat pravidla BOZP a hygieny práce, protože chrání zdraví a život můj i ostatních pracovníků. Používám předepsané osobní ochranné pracovní prostředky: pracovní oděv, pevnou obuv s ochrannou špičkou, rukavice, ochranné brýle, přilbu a při prašné práci vhodnou ochranu dýchacích cest. Udržuji pořádek, průchody a únikové cesty volné, materiál ukládám stabilně a nářadí používám jen tehdy, když je v pořádku a vím, jak s ním zacházet.</p>
+<p>Dodržuji pokyny zaměstnavatele, technologické postupy, bezpečné používání žebříků a lešení, zákaz práce pod zavěšeným břemenem a pravidla pro práci ve výšce. Elektrické nářadí kontroluji před použitím a nezasahuji do jeho oprav, pokud k tomu nemám oprávnění. Chemické přípravky používám podle etikety a bezpečnostního listu; cement a vápno mohou dráždit nebo poleptat kůži a oči. Na pracovišti nekouřím mimo vyhrazená místa, nepiji alkohol a nenastupuji pod jeho vlivem. Úraz nebo nebezpečnou závadu ihned hlásím nadřízenému. Předpisy dodržuji proto, abych předešel úrazům, nemocem z povolání, škodám a ohrožení dalších osob.</p></div>
+</section>
+
+<section class="question" id="q2">
+<div class="qhead"><div class="qnum">Otázka 2 · Odborná část</div><h2>Tepelné izolace – materiály, zásady a postup zateplování objektů</h2></div>
+<h3>1. Účel tepelné izolace</h3>
+<p>Tepelná izolace omezuje prostup tepla mezi vnitřním a venkovním prostředím. V zimě snižuje tepelné ztráty, v létě omezuje přehřívání a pomáhá udržet příjemné vnitřní prostředí. Správné zateplení může snížit spotřebu energie, zvýšit povrchovou teplotu vnitřních stěn a omezit riziko kondenzace vodní páry a vzniku plísní. Izolace musí být navržena jako součást celé skladby konstrukce, nikoli pouze jako samostatná deska.</p>
+<h3>2. Druhy izolačních materiálů</h3>
+<ul><li><strong>Expandovaný polystyren (EPS):</strong> lehký, dobře tepelně izoluje, používá se na fasády, podlahy a střechy podle typu a pevnosti. Není vhodný do každého požárního či vlhkostního prostředí.</li><li><strong>Extrudovaný polystyren (XPS):</strong> má nízkou nasákavost a vyšší pevnost v tlaku; často se používá u soklů, základů a podlah.</li><li><strong>Minerální vlna:</strong> skelná nebo kamenná; má dobré tepelněizolační a akustické vlastnosti, je obvykle nehořlavá. Vyžaduje správnou ochranu proti vlhkosti a vhodné kotvení.</li><li><strong>Celulóza, dřevovláknité desky, konopí a korek:</strong> alternativní izolace s různými vlastnostmi z hlediska vlhkosti a akumulace tepla.</li><li><strong>PUR/PIR pěny:</strong> mají dobré izolační vlastnosti při menší tloušťce; použití závisí na konkrétním výrobku a požárním řešení.</li></ul>
+<p>Důležitým parametrem je součinitel tepelné vodivosti λ (lambda), udávaný ve W/(m·K). Čím nižší hodnota, tím lépe materiál tepelně izoluje. Tepelný odpor vrstvy závisí také na její tloušťce.</p>
+<h3>3. Zásady zateplování</h3>
+<p>Nejdříve se posoudí stav podkladu, vlhkost, soudržnost omítky, rovinnost a detaily oken, parapetů, soklu, střechy a napojení na jiné konstrukce. Podklad musí být pevný, čistý a bez nesoudržných částí. Zateplení musí být souvislé, aby nevznikaly tepelné mosty. Důležité je správně řešit ostění a nadpraží oken, rohy budovy, balkony, sokl a napojení střechy. Skladba musí umožnit bezpečné chování vodní páry a nesmí uzavřít vlhkost v konstrukci.</p>
+<h3>4. Postup kontaktního zateplovacího systému (ETICS)</h3>
+<ol><li><strong>Příprava:</strong> zkontroluji dokumentaci, podklad, rovinnost a vhodné klimatické podmínky. Osadím zakládací profil podle projektu.</li><li><strong>Lepení desek:</strong> lepicí hmotu nanáším způsobem předepsaným výrobcem. Desky kladu odspodu, těsně k sobě, s převázáním spár. Křížové spáry se nepřipouštějí.</li><li><strong>Kotvení:</strong> po potřebné době desky mechanicky kotvím hmoždinkami v počtu a rozmístění podle návrhu a podkladu.</li><li><strong>Broušení a detaily:</strong> případné nerovnosti EPS srovnám; osadím rohové, okenní a napojovací profily. Do rohů otvorů vkládám diagonální výztuhy podle systému.</li><li><strong>Výztužná vrstva:</strong> nanesu stěrkovou hmotu, zatlačím do ní sklotextilní síťovinu s předepsanými přesahy a překryji ji další vrstvou.</li><li><strong>Penetrace a omítka:</strong> po vyzrání nanesu vhodný podkladní nátěr a konečnou fasádní omítku.</li></ol>
+<p>U minerální vlny se používají odpovídající lepicí a stěrkové hmoty, kotvy a postupy pro daný typ desek. Zateplení se neprovádí za deště, silného větru, mrazu ani při nevhodných teplotách. Čerstvé vrstvy se chrání před sluncem a srážkami.</p>
+<div class="tip"><strong>Časté chyby:</strong> nedostatečná příprava podkladu, mezery mezi deskami, chybné kotvení, chybějící diagonální výztuhy u otvorů, špatné oplechování parapetů, přerušená izolace a práce za nevhodného počasí.</div>
+<div class="work"><h3>Otázka ze světa práce: Na co mám nárok při pracovním úrazu a kdy jej nemusím uplatnit?</h3>
+<p>Pracovní úraz je poškození zdraví nebo smrt zaměstnance, ke kterým došlo při plnění pracovních úkolů nebo v přímé souvislosti s nimi. Zaměstnanec musí úraz bezodkladně oznámit nadřízenému, pokud mu to zdravotní stav dovolí, a spolupracovat při jeho objasnění. Úraz se zaznamená a podle závažnosti se vede evidence a provede příslušné hlášení.</p>
+<p>Při uznaném pracovním úrazu může zaměstnanci podle zákoníku práce náležet zejména náhrada za ztrátu na výdělku po dobu pracovní neschopnosti i po jejím skončení, náhrada za bolest a ztížení společenského uplatnění, účelně vynaložené náklady spojené s léčením a věcná škoda. Při splnění podmínek mohou vzniknout také nároky pozůstalých. Konkrétní rozsah závisí na okolnostech a právní úpravě.</p>
+<p>Nárok na některé náhrady může být zcela nebo zčásti omezen, jestliže zaměstnanec porušil bezpečnostní předpisy, ačkoliv s nimi byl řádně seznámen a jejich dodržování bylo vyžadováno a kontrolováno, nebo pokud byl úraz způsoben opilostí či zneužitím návykových látek a zaměstnavatel tomu nemohl zabránit. Posuzuje se také, zda takové jednání bylo jedinou nebo jednou z příčin úrazu. Neznamená to, že zaměstnavatel může nárok odmítnout bez řádného posouzení. Při sporu je vhodné obrátit se na odbory, inspektorát práce nebo právníka.</p></div>
+</section>
+
+<section class="question" id="q3">
+<div class="qhead"><div class="qnum">Otázka 3 · Odborná část</div><h2>Komíny – účel, druhy, názvosloví a vyzdívání</h2></div>
+<h3>1. Účel komína a jeho části</h3>
+<p>Komín odvádí spaliny od spotřebiče paliva bezpečně nad střechu do volného ovzduší. Musí zajistit potřebný tah, odolávat teplotě, vlhkosti, kondenzátu a působení spalin. Komín musí odpovídat druhu spotřebiče, palivu, teplotě spalin a požadavkům výrobce. Nesprávný komín může způsobit špatné spalování, požár nebo otravu oxidem uhelnatým.</p>
+<p>Základní části jsou <strong>komínový základ</strong>, komínové těleso, průduch, sopouch, vybírací otvor, vymetací nebo čisticí otvor, komínová hlava a ústí. Průduch je vnitřní prostor pro odvod spalin. Sopouch je místo připojení kouřovodu. Vybírací otvor slouží k odstranění sazí a nečistot. Komínová hlava je část nad střechou.</p>
+<h3>2. Druhy komínů</h3>
+<ul><li><strong>Podle konstrukce:</strong> jednovrstvé, vícevrstvé a systémové komíny.</li><li><strong>Podle materiálu:</strong> zděné, keramické, nerezové a další certifikované systémy.</li><li><strong>Podle umístění:</strong> vnitřní a vnější, přistavěné k objektu.</li><li><strong>Podle provozu:</strong> pro suchý nebo mokrý provoz, pro konkrétní teplotní a tlakové podmínky.</li></ul>
+<p>Moderní systémový komín se skládá z komínové vložky, tepelné izolace a vnějšího pláště. Jednotlivé části musí být vzájemně kompatibilní. Starší zděný komín může být tvořen průduchem z cihel nebo vložkou a obezděním.</p>
+<h3>3. Názvosloví a výška nad střechou</h3>
+<p>Výška a poloha ústí komína nad střechou se neurčuje jedním univerzálním číslem. Závisí na sklonu střechy, vzdálenosti od hřebene, okolních překážkách, druhu spotřebiče, tahu a platných technických požadavcích. Návrh proto musí vycházet z projektu a příslušných pravidel, nikoli z odhadu na stavbě. Komínové ústí musí být umístěno tak, aby spaliny mohly bezpečně odcházet a nevracely se do budovy nebo k sousedním otvorům.</p>
+<h3>4. Vybírací a vymetací otvory</h3>
+<p>Čisticí a kontrolní otvory umožňují kontrolu a čištění průduchu. Musí být přístupné, bezpečně uzavíratelné a umístěné podle konstrukce komína. Vybírací otvor bývá v dolní části komína, aby bylo možné odstranit spadlé saze. Vymetací otvor může být umístěn tak, aby kominík mohl čistit průduch vhodným způsobem. Je zakázáno svévolně měnit jejich polohu nebo zmenšovat průřez průduchu.</p>
+<h3>5. Postup při vyzdívání komína</h3>
+<ol><li>Podle projektu připravím únosný základ, ověřím polohu, rozměry a odstupy od hořlavých konstrukcí.</li><li>Vyzdívám přesně podle systémového návodu; kontroluji svislost, rovinnost a rozměry průduchu.</li><li>Vložku, izolaci a plášť osazuji v předepsaném pořadí. U systémového komína nepoužívám náhodně zaměnitelné díly.</li><li>Vytvořím správné napojení sopouchu, čisticích otvorů a případného odvodu kondenzátu.</li><li>Prostupy stropy a střechou provedu s předepsanými odstupy a požárně bezpečným řešením.</li><li>Nadstřešní část provedu odolně proti povětrnosti a zakončím systémovou hlavicí.</li><li>Před uvedením do provozu musí být komín zkontrolován a případně revidován oprávněnou osobou podle platných předpisů.</li></ol>
+<p>Vazba komínového zdiva musí být pevná a spáry vyplněné. U komínů je zásadní těsnost, správný průřez a oddělení od hořlavých konstrukcí. Komín se nesmí používat, pokud je poškozený nebo nevyhovuje kontrole.</p>
+<div class="work"><h3>Otázka ze světa práce: Ukončení pracovního poměru</h3>
+<p>Pracovní poměr může skončit několika zákonnými způsoby. Nejčastěji dohodou, výpovědí, okamžitým zrušením, zrušením ve zkušební době nebo uplynutím sjednané doby u pracovního poměru na dobu určitou. Dohoda musí být písemná a pracovní poměr končí sjednaným dnem. Výpověď musí být písemná a doručená druhé straně. Zaměstnanec může dát výpověď z jakéhokoli důvodu nebo bez uvedení důvodu; zaměstnavatel jen ze zákonných důvodů.</p>
+<p>Výpovědní doba se řídí zákoníkem práce a případně platným ujednáním; její běh a délku je třeba ověřit podle aktuální právní úpravy a konkrétního důvodu výpovědi. Okamžité zrušení je možné pouze ve výjimečných případech stanovených zákonem. Ve zkušební době lze pracovní poměr písemně zrušit podle zákonných pravidel. Při skončení zaměstnání zaměstnavatel vydá potvrzení o zaměstnání (zápočtový list), vypořádá mzdu a nevyčerpanou dovolenou podle pravidel a na žádost může vystavit pracovní posudek. Je důležité si uschovat kopie dokumentů a zkontrolovat datum skončení, důvod a případné nároky.</p></div>
+</section>
+
+<section class="question" id="q4">
+<div class="qhead"><div class="qnum">Otázka 4 · Odborná část</div><h2>Lešení – druhy, konstrukce, stavba a bezpečný provoz</h2></div>
+<h3>1. Účel lešení</h3>
+<p>Lešení je dočasná pomocná konstrukce, která vytváří bezpečné pracovní místo a přístup do výšky. Používá se při zdění, omítání, zateplování, opravách fasád, montážích a údržbě. Musí mít dostatečnou únosnost, stabilitu, bezpečné podlahy, přístup a ochranu proti pádu.</p>
+<h3>2. Jednoduchá vnitřní lešení</h3>
+<p>V interiéru se používají pracovní kozy s podlážkami, lehké pojízdné věže, rámové dílce a montážní plošiny. Kozové lešení tvoří podpěry a pracovní podlaha; používá se pouze v rozsahu a výšce, pro které je bezpečné a povolené. Pojízdné věže mají kolečka s brzdami a stabilizátory podle návodu. Před přemístěním se z nich pracovníci odstraní a věž se přesouvá po vhodném rovném povrchu.</p>
+<h3>3. Venkovní lešení</h3>
+<ul><li><strong>Rámové fasádní lešení:</strong> prefabrikované rámy, podlahy, zábradlí, diagonály a kotvení. Rychlá montáž pro fasádní práce.</li><li><strong>Trubkové lešení:</strong> tvořené trubkami a spojkami; umožňuje přizpůsobit tvar složitým konstrukcím.</li><li><strong>Systémové modulové lešení:</strong> díly se spojují do uzlových bodů; využívá se i u členitých staveb.</li><li><strong>Konzolové a zavěšené lešení:</strong> používají se ve zvláštních případech podle návrhu a posouzení.</li></ul>
+<h3>4. Části lešení</h3>
+<p>Základ tvoří podkladní prahy nebo patky a stavitelné základové vřeteno. Svislé stojky přenášejí zatížení, podélníky a příčníky vytvářejí rám, diagonály zajišťují prostorovou tuhost. Podlahy tvoří pracovní plochu. Zábradlí, zarážky u podlahy a případně další ochranné prvky brání pádu osob a materiálu. Lešení se kotví do konstrukce budovy podle návrhu. Přístup zajišťují žebříky nebo schodišťové věže.</p>
+<h3>5. Stavba a kontrola lešení</h3>
+<ol><li>Vyberu vhodný typ lešení podle výšky, zatížení, podkladu a práce.</li><li>Zkontroluji únosnost a rovnost podkladu, připravím bezpečný prostor a zabráním vstupu nepovolaných osob.</li><li>Montáž provádějí odborně způsobilé osoby podle návodu výrobce, projektu nebo dokumentace konstrukce.</li><li>Lešení musí být založeno stabilně, správně zavětrováno a kotveno. Podlahy musí být úplné, zajištěné a bez nebezpečných mezer.</li><li>Osadím zábradlí, zarážky, bezpečný přístup a označení. Nepřekračuji povolené zatížení.</li><li>Před používáním a po změnách či mimořádných událostech se provádí kontrola v rozsahu stanoveném předpisy a dokumentací.</li></ol>
+<p>Lešení se nesmí svévolně upravovat, přetěžovat ani používat při nebezpečném počasí. Materiál se ukládá rovnoměrně a jen v povoleném množství. Pracovníci používají předepsané ochranné prostředky a dodržují pravidla pro práci ve výšce.</p>
+<div class="work"><h3>Otázka ze světa práce: Kde mohu po škole pracovat?</h3>
+<p>Po dokončení oboru zedník mohu nastoupit do stavební firmy, řemeslné živnosti nebo pracovat jako zaměstnanec u firmy, která provádí novostavby, rekonstrukce a opravy. Mohu se uplatnit při zdění, betonování, omítání, pokládce obkladů a dlažeb, zateplování, opravách fasád nebo při dokončovacích pracích. Pracovat lze také u firem zaměřených na montované stavby a stavební údržbu.</p>
+<p>Na začátku je vhodné získat praxi pod vedením zkušeného zedníka. Postupně se mohu specializovat například na obklady, fasády, betonářské práce nebo rekonstrukce. Po získání zkušeností, potřebných oprávnění a splnění zákonných podmínek mohu uvažovat o vlastní živnosti. Důležité jsou spolehlivost, přesnost, dochvilnost, schopnost číst výkresy, dodržování bezpečnosti a ochota učit se novým technologiím.</p></div>
+</section>
+
+<section class="question" id="q5">
+<div class="qhead"><div class="qnum">Otázka 5 · Odborná část</div><h2>Základy a zemní práce – účel, spára, půda, výkopy a pažení</h2></div>
+<h3>1. Účel základů</h3>
+<p>Základy přenášejí zatížení stavby do základové půdy tak, aby nedošlo k porušení únosnosti, nadměrnému sedání nebo posunu. Musí být navrženy podle zatížení, geologických poměrů, hladiny podzemní vody, hloubky promrzání a okolních staveb. Základová konstrukce musí být dostatečně tuhá a rozměrově správná.</p>
+<h3>2. Druhy základů</h3>
+<ul><li><strong>Základové pasy:</strong> pásy pod nosnými stěnami; mohou být betonové, železobetonové nebo z prostého betonu.</li><li><strong>Základové patky:</strong> samostatné základy pod sloupy a bodově zatíženými prvky.</li><li><strong>Základová deska:</strong> plošný základ pod větší částí nebo celou stavbou; rozkládá zatížení na větší plochu.</li><li><strong>Hlubinné základy:</strong> například piloty, které přenášejí zatížení do hlubších únosných vrstev.</li></ul>
+<h3>3. Hloubka základové spáry</h3>
+<p>Základová spára je plocha, na které základ spočívá na základové půdě. Její hloubka se určuje projektem podle únosnosti a vlastností zeminy, promrzání, podzemní vody, sousedních základů a charakteru stavby. V běžných podmínkách se základy ukládají do nezámrzné hloubky, ale přesná hodnota se liší podle lokality a půdy. Základová spára musí být čistá, pevná a nesmí být rozbahněná nebo promrzlá. Rozměry a výšky se kontrolují před betonáží.</p>
+<h3>4. Zkoušení základové půdy</h3>
+<p>Půdu posuzuje geotechnik podle průzkumu. Zjišťuje se druh zeminy, její únosnost, stlačitelnost, vlhkost, hladina podzemní vody a případné navážky. Orientačně se rozlišují horniny, štěrky, písky, hlíny a jíly. Hrubozrnné zeminy mohou mít dobrou propustnost, jíly bývají méně propustné a citlivé na vodu. Nelze však určit únosnost jen podle vzhledu; rozhodující je odborný průzkum a výpočet.</p>
+<h3>5. Zemní práce a druhy výkopů</h3>
+<p>Zemní práce zahrnují skrývku ornice, výkopy, násypy, zásypy, hutnění a úpravu terénu. Výkopy rozlišujeme podle tvaru na rýhy (například pro pasy a sítě), jámy (například pro patky a šachty) a plošné výkopy (pro suterény a základové desky). Zemina se odváží nebo ukládá na určené místo. Ornice se obvykle odděluje a uchovává pro konečné terénní úpravy.</p>
+<h3>6. Pažení výkopů</h3>
+<p>Pažení zajišťuje stěny výkopu proti sesutí. Používá se zejména u hlubších nebo nestabilních výkopů, v zeminách náchylných k sesuvu a v místech s omezeným prostorem. Může být dřevěné, ocelové nebo systémové. Způsob a rozsah pažení určuje odpovědná osoba podle hloubky, zeminy, vody a okolního zatížení. Do nezajištěného nebezpečného výkopu se nesmí vstupovat. Výkopek a stroje se umísťují v bezpečné vzdálenosti od hrany.</p>
+<h3>7. Postup při provádění základů</h3>
+<ol><li>Vytyčím stavbu a výkopy podle projektu.</li><li>Provedu skrývku ornice a výkop vhodným strojem nebo ručně.</li><li>Zkontroluji základovou spáru, výšku, šířku a kvalitu zeminy.</li><li>Podle projektu připravím podkladní beton, bednění a výztuž.</li><li>Beton ukládám, zhutním a ošetřuji; chráním ho před mrazem, vyschnutím a deštěm.</li><li>Po dosažení potřebné pevnosti pokračuji izolacemi, zásypy a dalšími konstrukcemi.</li></ol>
+<div class="work"><h3>Otázka ze světa práce: V čem mi může pomoci úřad práce a kde se nachází v mém okolí?</h3>
+<p>Úřad práce České republiky pomáhá lidem při hledání zaměstnání. Eviduje uchazeče o zaměstnání, zprostředkovává volná pracovní místa, poskytuje poradenství a může nabídnout rekvalifikaci. Podle splnění zákonných podmínek může uchazeči vzniknout nárok na podporu v nezaměstnanosti. Úřad práce také řeší některé dávky státní sociální podpory a další agendy podle aktuální právní úpravy.</p>
+<p>Po škole se na úřad práce mohu obrátit, pokud nemám zaměstnání a potřebuji pomoci s jeho hledáním. Je vhodné přinést občanský průkaz, doklady o ukončení studia a případné doklady o zaměstnání. Evidenci a žádosti lze v řadě případů řešit také elektronicky. V okolí Pelhřimova se obrátím na kontaktní pracoviště Úřadu práce ČR v Pelhřimově; aktuální adresu, úřední hodiny a kontakty si ověřím na oficiálním webu Úřadu práce, protože se mohou měnit.</p></div>
+</section>
+
+<section class="question" id="q6">
+<div class="qhead"><div class="qnum">Otázka 6 · Odborná část</div><h2>Beton – složení, výroba, doprava, zpracování a ošetřování</h2></div>
+<h3>1. Složení betonu</h3>
+<p>Beton je umělý stavební kámen vznikající smícháním cementu, vody, kameniva a případně přísad a příměsí. Cement s vodou vytvoří cementový tmel, který obalí zrna kameniva a po hydrataci ztvrdne. Kamenivo tvoří jemná a hrubá frakce, například písek a štěrk nebo drcené kamenivo. Voda musí být vhodná pro výrobu betonu. Přísady upravují vlastnosti čerstvého nebo zatvrdlého betonu, například zpracovatelnost, dobu tuhnutí či odolnost proti mrazu.</p>
+<h3>2. Vlastnosti betonu</h3>
+<p>Důležitá je pevnost v tlaku, zpracovatelnost čerstvé směsi, objemová hmotnost, trvanlivost, odolnost proti vodě, mrazu a chemickému prostředí. Pevnost se označuje třídou betonu, například C20/25. Návrh třídy, konzistence, maximálního zrna a dalších parametrů určuje projekt. Beton má vysokou pevnost v tlaku, ale nízkou pevnost v tahu; proto se v namáhaných konstrukcích používá železobeton s ocelovou výztuží.</p>
+<h3>3. Výroba betonu</h3>
+<p>Beton se vyrábí v betonárně nebo na stavbě. Suroviny se dávkují podle receptury hmotnostně nebo vhodným řízeným způsobem. Ve výrobně se kontroluje vlhkost kameniva, dávkování vody a cementu, doba míchání a vlastnosti směsi. Na stavbě se používá míchačka pro menší objemy; pro konstrukční beton je vhodná certifikovaná dodávka z betonárny. Vodu nelze svévolně přidávat jen proto, aby byl beton tekutější – změnila by se vodní součinitel a výsledná pevnost i trvanlivost.</p>
+<h3>4. Doprava betonu</h3>
+<p>Čerstvý beton se dopravuje autodomíchávačem, čerpadlem, bádii, košem, kolečkem nebo dopravníkem podle množství a přístupnosti. Během dopravy nesmí dojít k segregaci, ztrátě cementového tmelu ani nežádoucí změně konzistence. Beton se ukládá co nejblíže konečnému místu. Při čerpání musí být směs vhodná pro čerpadlo a potrubí.</p>
+<h3>5. Ukládání a zpracování</h3>
+<ol><li>Před betonáží zkontroluji bednění, podpěry, výztuž, krytí výztuže, čistotu a připravenost konstrukce.</li><li>Beton ukládám plynule po vrstvách, aby se omezilo oddělování kameniva.</li><li>Směs zhutním ponorným nebo příložným vibrátorem podle konstrukce; vibrátor neslouží k dlouhému posouvání betonu.</li><li>Po zhutnění povrch srovnám latí, hladítkem nebo jiným vhodným nástrojem.</li><li>Dodržím pracovní spáry a návaznost betonáže podle projektu.</li></ol>
+<h3>6. Ošetřování betonu</h3>
+<p>Po uložení musí beton dostatečně hydratovat. Povrch se chrání před rychlým odpařením vody, sluncem, větrem, deštěm, vibracemi a mrazem. Ošetřování může zahrnovat kropení, zakrytí fólií nebo vlhkou geotextilií a použití ošetřovacího prostředku. Bednění se odstraňuje až tehdy, když beton dosáhne potřebné pevnosti a je to bezpečné podle projektu a podmínek. Plné návrhové pevnosti beton obvykle dosahuje přibližně po 28 dnech za normových podmínek, ale vývoj pevnosti závisí na cementu a teplotě.</p>
+<div class="work"><h3>Otázka ze světa práce: Sociální a zdravotní pojištění</h3>
+<p><strong>Zdravotní pojištění</strong> zajišťuje úhradu zdravotní péče v rozsahu stanoveném právními předpisy. Zaměstnavatel odvádí pojistné za zaměstnance a část pojistného se sráží ze mzdy. Některé osoby jsou státními pojištěnci, například nezaopatřené děti nebo osoby v dalších zákonem určených kategoriích. Pokud člověk není zaměstnaný, není OSVČ ani státním pojištěncem, musí si ověřit, zda se nestává osobou bez zdanitelných příjmů a zda si musí zdravotní pojištění platit sám.</p>
+<p><strong>Sociální pojištění</strong> zahrnuje zejména důchodové pojištění a příspěvek na státní politiku zaměstnanosti; nemocenské pojištění má vlastní pravidla účasti. U zaměstnanců odvody zajišťuje zaměstnavatel. Z pojištění se za splnění podmínek financují například důchody a některé dávky nemocenského pojištění. Výše odvodů a podmínky se mohou měnit, proto je vhodné ověřovat aktuální informace u zdravotní pojišťovny a České správy sociálního zabezpečení.</p></div>
+</section>
+
+<section class="question" id="q7">
+<div class="qhead"><div class="qnum">Otázka 7 · Odborná část</div><h2>Hydroizolace – význam, materiály a vodorovné a svislé izolace</h2></div>
+<h3>1. Význam hydroizolace</h3>
+<p>Hydroizolace chrání stavební konstrukce před vodou a vlhkostí. Zabraňuje pronikání zemní vlhkosti, tlakové vody, srážkové vody a provozní vody do zdiva, podlah, základů, střech a dalších částí stavby. Správná izolace omezuje vznik plísní, korozi, degradaci omítek a poškození tepelných izolací. Návrh závisí na působení vody a na podmínkách stavby.</p>
+<h3>2. Druhy hydroizolací</h3>
+<ul><li><strong>Proti zemní vlhkosti:</strong> obvykle asfaltové pásy, plastové fólie nebo vhodné stěrkové systémy.</li><li><strong>Proti tlakové vodě:</strong> navržené vícevrstvé systémy, vodonepropustný beton a řešení pracovních a dilatačních spár.</li><li><strong>Proti vodě v koupelnách:</strong> stěrkové hydroizolace pod obklady, těsnicí pásky v rozích a manžety kolem prostupů.</li><li><strong>Střešní hydroizolace:</strong> asfaltové pásy, fólie a další systémové krytiny.</li></ul>
+<p>Materiály mohou být asfaltové pásy s vložkou, PVC/TPO/EPDM fólie, cementové hydroizolační stěrky, polymerní nátěry, bentonitové rohože a krystalizační systémy. Vždy se používá ucelený systém kompatibilních materiálů.</p>
+<h3>3. Vodorovná izolace</h3>
+<p>Vodorovná izolace se vkládá do konstrukce tak, aby přerušila vzlínání vlhkosti. Nejčastěji se nachází mezi základem a zdivem nebo v podlahové skladbě. Podklad musí být rovný, čistý a připravený podle výrobce. Pásy se pokládají s předepsanými přesahy a spoje se svařují nebo lepí podle typu materiálu. Izolace musí být spojitá a napojená na svislé izolace. Při zdění se chrání proti protržení a poškození.</p>
+<h3>4. Svislá izolace</h3>
+<p>Svislá izolace chrání vnější stěny suterénů a základů před vlhkostí a vodou. Podklad se očistí, vyspraví a podle systému napenetruje. Následuje aplikace asfaltových pásů, fólie nebo stěrkové izolace. Izolace se napojí na vodorovnou vrstvu, chrání se proti mechanickému poškození například ochrannou nebo drenážní deskou a teprve poté se provádí zásyp. Drenáž není náhradou hydroizolace; její funkce a odvod vody musí být samostatně správně navrženy.</p>
+<h3>5. Ochrana a kontrola</h3>
+<p>Nejčastějšími chybami jsou nedostatečně připravený podklad, nespojené přesahy, netěsné kouty a prostupy, poškození izolace při zásypu a chybné napojení vodorovné a svislé izolace. Kontroluje se celistvost, tloušťka vrstvy, spoje, vytažení na konstrukce a návaznost detailů. Práce se provádějí při teplotách a počasí předepsaných výrobcem. Hydroizolaci je nutné chránit před UV zářením a mechanickým poškozením, pokud pro ně není určena.</p>
+<h3>6. Sanace vlhkého zdiva</h3>
+<p>U starších budov se může provádět dodatečné podřezání zdiva s vložením izolace, mechanické zatlačování plechů, injektáž nebo jiné sanační metody. Volba metody závisí na tloušťce a materiálu zdiva, zasolení, vlhkosti a statickém stavu. Příčinu vlhkosti je třeba nejprve odborně zjistit; pouhé zakrytí vlhkého zdiva novou omítkou problém nevyřeší.</p>
+<div class="work"><h3>Otázka ze světa práce: Kvalita práce</h3>
+<p>Kvalita práce znamená, že výsledek odpovídá projektu, technologickému postupu, normám, požadavkům zákazníka a pravidlům bezpečnosti. U zednické práce se kvalita pozná například podle rovinnosti a svislosti zdiva, správné vazby, vyplněných spár, přesných rozměrů, kvalitního povrchu omítek a správně provedených izolací.</p>
+<p>Kvalitu ovlivňuje správný výběr materiálu, příprava podkladu, dodržení pracovního postupu, vhodné počasí, přesné měření a průběžná kontrola. Pracovník musí používat kvalitní nářadí, pracovat pečlivě a závady včas řešit. Chyby se často projeví až později – například prasklinami, zatékáním, odlepováním obkladů nebo tepelnými mosty. Proto je lepší práci průběžně kontrolovat než chyby složitě opravovat. Kvalitní práce šetří čas, materiál i peníze a buduje dobrou pověst řemeslníka.</p></div>
+</section>
+
+<section class="question" id="q8">
+<div class="qhead"><div class="qnum">Otázka 8 · Odborná část</div><h2>Příčky – účel, druhy, zdění, kotvení a montované systémy</h2></div>
+<h3>1. Účel příček</h3>
+<p>Příčky jsou vnitřní nenosné konstrukce, které rozdělují budovu na místnosti a prostory. Obvykle nepřenášejí zatížení stropů a střechy, ale musí bezpečně přenést vlastní tíhu a běžné provozní namáhání. Mohou zajišťovat zvukovou, požární a částečně tepelnou ochranu. Příčka musí být správně napojena na podlahu, stěny a strop.</p>
+<h3>2. Rozdělení podle technologie</h3>
+<ul><li><strong>Zděné příčky:</strong> z cihel, keramických bloků, pórobetonu nebo vápenopískových prvků; spojují se maltou nebo lepidlem.</li><li><strong>Montované příčky:</strong> suchá výstavba, nejčastěji kovový nebo dřevěný rošt opláštěný deskami.</li><li><strong>Monolitické příčky:</strong> zhotovené na místě z betonu nebo jiných litých směsí do bednění.</li><li><strong>Speciální příčky:</strong> například skleněné, posuvné nebo akustické systémové konstrukce.</li></ul>
+<h3>3. Zděné příčky – technologický postup</h3>
+<ol><li>Vyznačím polohu příčky na podlaze, stěnách a stropě podle výkresu.</li><li>Zkontroluji podklad a připravím rovnou ložnou plochu; případně vložím předepsanou separační nebo akustickou vrstvu.</li><li>První řadu založím přesně do vyrovnávací malty. Kontroluji rovinu a výšku.</li><li>Další řady zdím s převazbou svislých spár a podle systému vyplňuji ložné i styčné spáry.</li><li>Příčku napojuji na okolní konstrukce předepsanými kotvami nebo pružným napojením. Napojení ke stropu se řeší tak, aby se přenesly očekávané deformace.</li><li>Otvory pro dveře vytvořím v požadované šířce a výšce, nad nimi osadím vhodný překlad.</li><li>Po dokončení nechám zdivo vyzrát a připravím ho pro omítku nebo obklad.</li></ol>
+<p>U vysokých nebo dlouhých příček může být nutné doplnit ztužení podle projektu. Těžké předměty se kotví vhodnými hmoždinkami do konkrétního materiálu. Rozvody se vedou tak, aby se zbytečně neoslabovala konstrukce.</p>
+<h3>4. Kotvení příček</h3>
+<p>Příčky se ke stávajícím stěnám kotví nerezovými nebo pozinkovanými pásky, spojkami či jinými systémovými prvky. Kotvení musí umožnit potřebný pohyb a současně zajistit stabilitu. Příčka se nesmí bez návrhu pevně zaklínit mezi strop a podlahu, pokud by mohlo dojít k přenosu nežádoucího zatížení. V místech dilatací se používají pružné nebo kluzné spoje podle projektu.</p>
+<h3>5. Montované a monolitické příčky</h3>
+<p>Montovaná sádrokartonová příčka se skládá z vodicích a stojinových profilů, opláštění deskami a dutiny, do které se vkládá minerální izolace. Postup: vyznačení, nalepení těsnicí pásky, upevnění vodicích profilů, vložení stojin, vedení instalací, vložení izolace a opláštění. Spáry desek se tmelí a vyztužují páskou. V koupelnách se používají desky a hydroizolace určené do vlhkého prostředí.</p>
+<p>Monolitická příčka se zhotovuje do bednění nebo systémové formy. Připraví se bednění, případná výztuž, uloží se směs, zhutní a ošetří. Po dosažení potřebné pevnosti se odbední. Výhodou může být tuhost, nevýhodou vyšší hmotnost a mokrý proces.</p>
+<div class="work"><h3>Otázka ze světa práce: Co je mzda a jaký je rozdíl mezi hrubou a čistou mzdou?</h3>
+<p>Mzda je odměna zaměstnance za vykonanou práci v pracovním poměru. Může být sjednána ve smlouvě, stanovena vnitřním předpisem nebo určena mzdovým výměrem. Hrubá mzda je částka před odečtením zákonných srážek. Zahrnuje základní mzdu a případné příplatky, odměny a náhrady, které se do mzdy započítávají.</p>
+<p>Čistá mzda je částka, která zaměstnanci po zákonných odvodech a dani z příjmů skutečně zůstane k výplatě. Z hrubé mzdy se podle platných pravidel odvádí zdravotní a sociální pojištění zaměstnance a záloha na daň z příjmů; výslednou částku mohou ovlivnit daňové slevy, zvýhodnění na děti, exekuce nebo jiné srážky. Přesný výpočet se mění podle aktuálních zákonů a osobní situace. Na výplatní pásce mám kontrolovat hrubou mzdu, jednotlivé odvody, slevy a částku k výplatě.</p></div>
+</section>
+
+<section class="question" id="q9">
+<div class="qhead"><div class="qnum">Otázka 9 · Odborná část</div><h2>Osazování dřevěných a ocelových zárubní, oken, zábradlí a mříží</h2></div>
+<h3>1. Zárubně a jejich účel</h3>
+<p>Zárubeň je rám ve stavebním otvoru, do kterého se zavěšují dveře. Přenáší zatížení od dveřního křídla do okolní stěny a zajišťuje správnou polohu a funkci dveří. Zárubně mohou být ocelové, dřevěné, obložkové nebo systémové. Před osazením kontroluji rozměry otvoru, tloušťku stěny, výšku hotové podlahy a směr otevírání dveří.</p>
+<h3>2. Osazování ocelové zárubně</h3>
+<ol><li>Ověřím typ zárubně, rozměry, orientaci a požadovanou výšku.</li><li>Zárubeň ustavím do otvoru, podložím a zajistím proti pohybu.</li><li>Pomocí vodováhy kontroluji svislost stojek, vodorovnost nadpraží a pravoúhlost.</li><li>Zárubeň dočasně rozpřu nebo vyztužím, aby se při zdění či betonáži nedeformovala.</li><li>Ukotvím ji podle konstrukčního systému a vyplním prostor kolem ní vhodným materiálem. U požárních dveří se dodržuje certifikovaný způsob montáže.</li><li>Po vytvrdnutí zkontroluji rozměry, čistotu a funkci závěsů a zámku.</li></ol>
+<h3>3. Dřevěné a obložkové zárubně</h3>
+<p>Obložkové zárubně se obvykle montují až po dokončení mokrých procesů, omítek a podlah, pokud výrobce neurčí jinak. Sestaví se podle návodu, vloží do otvoru, vyrovnají klínky a rozpěrami a upevní montážní pěnou nebo jiným předepsaným způsobem. Pěna nesmí zárubeň zdeformovat, proto se používají rozpěry. Po vytvrzení se odstraní přebytek pěny a osadí krycí obložky.</p>
+<h3>4. Osazování oken</h3>
+<p>Okno se umísťuje do stavebního otvoru podle projektu a montážního předpisu. Zkontroluji rozměry, podklad, polohu a připravenost parapetů. Rám se vyrovná do vodorovné a svislé polohy, mechanicky ukotví vhodnými kotvami nebo šrouby a připojovací spára se utěsní ve vrstvách: zevnitř má být zpravidla vzduchotěsnější, uprostřed tepelněizolační a zvenku chráněná proti dešti a povětrnosti a umožňující vysychání podle systému. Montážní pěna sama o sobě není kompletní utěsnění připojovací spáry.</p>
+<h3>5. Zábradlí a mříže</h3>
+<p>Zábradlí chrání před pádem z výšky na balkonech, schodištích, lodžiích a terasách. Musí mít potřebnou výšku, únosnost a bezpečné výplně podle projektu a platných požadavků. Kotvení musí být provedeno do dostatečně pevné konstrukce, nikoli pouze do slabé povrchové vrstvy. Mříže mohou sloužit k zabezpečení otvorů nebo jako ochranný prvek. Před montáží se kontrolují rozměry, materiál, povrchová úprava a způsob kotvení. Ocelové prvky se chrání proti korozi.</p>
+<h3>6. Kontrola po montáži</h3>
+<p>Po dokončení zkontroluji pevnost, svislost, vodorovnost, rovinnost, funkci otevírání, zavírání a kování, těsnost spár a nepoškozený povrch. U požárních nebo bezpečnostních prvků je nutné dodržet přesný certifikovaný systém a dokumentaci.</p>
+<div class="work"><h3>Otázka ze světa práce: Nejdůležitější příjmy a výdaje domácnosti</h3>
+<p>Příjmy domácnosti jsou peníze, které členové domácnosti získávají. Nejčastěji jde o mzdu, plat, příjem z podnikání, důchod, podporu nebo dávky, případně příjmy z pronájmu. Výdaje jsou peníze, které domácnost vydává na běžný život a své závazky.</p>
+<p>Mezi pravidelné výdaje patří nájem nebo splátka hypotéky, elektřina, plyn, voda, teplo, telefon, internet, pojištění a doprava. Proměnlivé výdaje zahrnují potraviny, oblečení, hygienu, léky, školní potřeby a volný čas. Občasné výdaje mohou být opravy spotřebičů, servis auta, vybavení domácnosti nebo dovolená. Je rozumné vést si přehled příjmů a výdajů, nejprve zaplatit nezbytné potřeby a část příjmů odkládat jako rezervu. Rozpočet pomáhá předejít dluhům a lépe plánovat větší nákupy.</p></div>
+</section>
+
+<section class="question" id="q10">
+<div class="qhead"><div class="qnum">Otázka 10 · Odborná část</div><h2>Stropy – účel, rozdělení, dřevěné stropy a stropy Hurdis</h2></div>
+<h3>1. Účel stropů</h3>
+<p>Stropní konstrukce odděluje jednotlivá podlaží, přenáší zatížení od osob, zařízení, příček a vlastní tíhy do nosných stěn nebo sloupů. Zajišťuje také prostorovou tuhost budovy a podle skladby může plnit požární, akustickou a tepelněizolační funkci. Strop musí mít dostatečnou únosnost a tuhost a nesmí se nadměrně prohýbat.</p>
+<h3>2. Rozdělení stropů</h3>
+<ul><li><strong>Podle materiálu:</strong> dřevěné, železobetonové, ocelové, keramické, kombinované.</li><li><strong>Podle technologie:</strong> monolitické, montované a polomontované.</li><li><strong>Podle statického působení:</strong> trámové, deskové, žebrové a další.</li></ul>
+<h3>3. Dřevěné stropy</h3>
+<p>Dřevěný trámový strop tvoří nosné trámy uložené na nosných stěnách nebo průvlacích. Na trámech bývá záklop, podlahová skladba a podhled. Mezi trámy lze vložit tepelnou a zvukovou izolaci. Trámy musí být správně dimenzované, suché, zdravé a chráněné před vlhkostí, dřevokazným hmyzem a houbami.</p>
+<h3>4. Skladba a technologický postup dřevěného stropu</h3>
+<ol><li>Zkontroluji uložení a stav nosných stěn a připravím kapsy nebo uložení podle projektu.</li><li>Trámy osadím v předepsané rozteči, výšce a délce uložení. Konce se chrání proti vlhkosti vhodným detailem, ale nesmí se uzavřít tak, aby nemohly vysychat.</li><li>Trámy vyrovnám, zajistím proti převrácení a provedu potřebné ztužení.</li><li>Provedu záklop nebo nosnou vrstvu, vložím izolaci a další vrstvy podlahy podle skladby.</li><li>Zespodu zhotovím podhled, případně požární a akustickou ochranu.</li></ol>
+<p>Výhodou dřeva je nízká hmotnost a rychlá montáž, nevýhodou citlivost na vlhkost, požár a biologické napadení. Při rekonstrukcích se vždy posuzuje skutečný stav trámů.</p>
+<h3>5. Stropy s ocelovými nosníky a deskami Hurdis</h3>
+<p>Strop Hurdis je historicky používaný keramický stropní systém. Nosnou konstrukci tvoří ocelové válcované nosníky, mezi které se ukládají keramické stropní desky Hurdis. Podle systému se mohou doplnit další vrstvy, například betonová zálivka, nadbetonávka, výplň a podlahové souvrství. Přesné provedení se liší podle typu desek a projektu.</p>
+<h3>6. Technologický postup stropu Hurdis</h3>
+<ol><li>Podle projektu připravím a zkontroluji uložení ocelových nosníků, jejich rozteč, výšku a stabilitu.</li><li>Nosníky osadím na předepsané podpory a zajistím proti posunu a překlopení.</li><li>Desky Hurdis ukládám mezi nosníky podle výrobního systému; nesmí být poškozené a musí správně dosedat.</li><li>Provedu předepsané zálivky a případné ztužující vrstvy. Pokud projekt požaduje výztuž, osadím ji v předepsané poloze.</li><li>Při betonáži dodržím pořadí, podepření a zatížení konstrukce. Předčasné zatížení nebo odstranění podpor může způsobit poruchu.</li><li>Po vyzrání konstrukce pokračuji dalšími vrstvami stropu.</li></ol>
+<p>Strop Hurdis je třeba při rekonstrukci posoudit odborníkem, protože starší konstrukce mohou být poškozené korozí, trhlinami nebo nevhodnými zásahy.</p>
+<div class="work"><h3>Otázka ze světa práce: K čemu slouží bankovní účet?</h3>
+<p>Bankovní účet slouží k bezpečnému ukládání a správě peněz. Na účet může zaměstnavatel posílat mzdu, člověk z něj může platit nájem, energie, nákupy a další závazky. Pomocí internetového nebo mobilního bankovnictví lze kontrolovat zůstatek, historii plateb, zadávat převody a nastavovat trvalé příkazy či inkasa.</p>
+<p>Platební karta umožňuje platit v obchodech a vybírat hotovost z bankomatu. Je důležité chránit PIN, přihlašovací údaje a potvrzovací kódy, nesdělovat je cizím osobám a ověřovat příjemce platby. Při ztrátě karty ji ihned zablokuji. Při výběru účtu porovnám poplatky, podmínky, dostupnost bankomatů a bezpečnost. Účet mi pomáhá mít přehled o penězích a plánovat osobní rozpočet.</p></div>
+</section>
+
+<section class="question" id="q11">
+<div class="qhead"><div class="qnum">Otázka 11 · Odborná část</div><h2>Omítky – účel, druhy, příprava podkladu a provádění</h2></div>
+<h3>1. Účel omítek</h3>
+<p>Omítka chrání zdivo a další podklady, vyrovnává povrch a vytváří vhodný podklad pro malbu, nátěr nebo obklad. Může zlepšovat vzhled, hygienu, akustické vlastnosti a odolnost proti povětrnosti. Vnější omítky chrání fasádu, vnitřní omítky upravují povrchy místností.</p>
+<h3>2. Druhy omítek</h3>
+<ul><li><strong>Podle umístění:</strong> vnitřní a vnější.</li><li><strong>Podle pojiva:</strong> vápenné, vápenocementové, cementové, sádrové, hliněné a polymerní.</li><li><strong>Podle vrstev:</strong> jednovrstvé a vícevrstvé, například jádrová omítka a štuk.</li><li><strong>Podle povrchu:</strong> hladké, štukové, škrábané, rýhované a strukturované.</li></ul>
+<p>Vápenné omítky jsou paropropustné a dobře se zpracovávají, cementové jsou pevnější a odolnější proti vodě, vápenocementové představují kompromis. Sádrové omítky vytvářejí hladký povrch v interiéru, nejsou však určeny do trvale vlhkého prostředí, pokud výrobce výslovně nestanoví jinak.</p>
+<h3>3. Příprava stěn před omítáním</h3>
+<p>Podklad musí být pevný, čistý, bez prachu, mastnoty, výkvětů a nesoudržných částí. Odstraním zbytky malty a volné části, opravím hluboké spáry a nerovnosti. Příliš savý podklad upravím vhodnou penetrací nebo navlhčením podle druhu omítky. Hladké betonové plochy mohou vyžadovat kontaktní můstek. Různé materiály a přechody se často vyztužují sklotextilní tkaninou podle systému, aby se omezilo praskání. Osadím rohové lišty, omítníky a další profily.</p>
+<h3>4. Technologický postup vnitřní omítky</h3>
+<ol><li>Připravím a zkontroluji podklad, zakryji okna, dveře a podlahy.</li><li>Osadím rohové profily a omítníky, případně výztužnou tkaninu.</li><li>Namíchám omítkovou směs podle návodu; nepřidávám vodu nad předepsané množství.</li><li>Omítku nanesu ručně nebo strojně, stáhnu latí do roviny a doplním chybějící místa.</li><li>Podle typu omítky povrch zatočím, uhladím nebo provedu štukovou vrstvu.</li><li>Omítku chráním před průvanem, přímým sluncem, mrazem a příliš rychlým vysycháním.</li></ol>
+<h3>5. Vnější omítky</h3>
+<p>Vnější omítka musí odolávat dešti, mrazu, slunečnímu záření a změnám teplot. Používají se jádrové omítky, fasádní stěrky a tenkovrstvé omítky v zateplovacích systémech. Důležitá je správná skladba, penetrace, vyztužení a řešení detailů. Omítání se provádí při teplotách a podmínkách stanovených výrobcem; čerstvá fasáda se chrání před deštěm a přímým sluncem.</p>
+<h3>6. Kontrola kvality a vady</h3>
+<p>Kontroluje se rovinnost, svislost, hladkost, tloušťka, soudržnost a vzhled. Časté vady jsou trhliny, puchýře, odtržení od podkladu, mapy, výkvěty a nestejná struktura. Příčinou bývá špatný podklad, nevhodná směs, nesprávná tloušťka, rychlé vyschnutí nebo nedodržení technologických přestávek.</p>
+<div class="work"><h3>Otázka ze světa práce: Rozdíl mezi platbou v hotovosti a bezhotovostním platebním stykem</h3>
+<p>Hotovostní platba se provádí bankovkami a mincemi. Platím například při nákupu v obchodě nebo předávám peníze jiné osobě. Výhodou je okamžité předání a možnost platit i bez bankovního účtu. Nevýhodou je riziko ztráty nebo krádeže a horší dohledatelnost některých plateb.</p>
+<p>Bezhotovostní platební styk probíhá převodem peněz mezi bankovními účty, platební kartou, mobilní peněženkou nebo inkasem. Je pohodlný, rychlý a zanechává záznam v bankovnictví. U převodu je nutné správně zadat číslo účtu, částku a případný variabilní symbol. U karty a mobilu chráním PIN a přístupové údaje. Oba způsoby mají své využití; důležité je platit bezpečně a kontrolovat potvrzení i výpis z účtu.</p></div>
+</section>
+
+<section class="question" id="q12">
+<div class="qhead"><div class="qnum">Otázka 12 · Odborná část</div><h2>Schodiště – účel, názvy částí, druhy a konstrukce</h2></div>
+<h3>1. Účel schodiště</h3>
+<p>Schodiště slouží k bezpečnému překonání výškového rozdílu mezi podlažími nebo různými úrovněmi stavby. Musí být pohodlné, bezpečné, dostatečně široké a mít vhodné rozměry stupňů. Návrh zohledňuje provoz, počet osob, bezbariérovost a požární bezpečnost.</p>
+<h3>2. Názvy částí schodiště</h3>
+<ul><li><strong>Schodišťové rameno:</strong> souvislá řada stupňů mezi podestami nebo podlahami.</li><li><strong>Schodišťový stupeň:</strong> tvoří jej nášlapná plocha a čelo stupně.</li><li><strong>Stupnice:</strong> vodorovná plocha, na kterou se šlape.</li><li><strong>Podstupnice:</strong> svislá nebo šikmá čelní část stupně.</li><li><strong>Podesta:</strong> vodorovná plocha mezi rameny nebo na konci schodiště.</li><li><strong>Schodišťový prostor:</strong> prostor, ve kterém je schodiště umístěno.</li><li><strong>Schodišťová deska nebo schodnice:</strong> nosná část podle konstrukčního typu.</li><li><strong>Zábradlí a madlo:</strong> ochrana proti pádu a opora při chůzi.</li></ul>
+<h3>3. Základní rozměry a pohodlnost</h3>
+<p>Rozměry stupňů se navrhují podle výšky podlaží a způsobu používání. Pro pohodlnou chůzi se používá vztah přibližně <strong>2h + b = 630 mm</strong>, kde h je výška stupně a b šířka stupnice. Jde o orientační ergonomické pravidlo, nikoli náhradu předpisů a projektu. V jednom rameni mají být stupně stejné, aby se předešlo zakopnutí. Důležitá je také průchodná výška, šířka ramene, podesta, zábradlí a osvětlení.</p>
+<h3>4. Druhy schodišť podle tvaru</h3>
+<ul><li><strong>Přímé:</strong> rameno vede přímo bez změny směru.</li><li><strong>Jednoramenné a víceramenné:</strong> podle počtu ramen.</li><li><strong>Točité a zakřivené:</strong> mění směr kolem osy nebo po oblouku; stupně mohou mít klínový tvar.</li><li><strong>Pravoúhlé a zalomené:</strong> ramena mění směr, obvykle přes podestu.</li><li><strong>Vřetenové:</strong> ramena se vinou kolem střední podpory.</li></ul>
+<h3>5. Konstrukce schodišť</h3>
+<p>Podle materiálu mohou být schodiště železobetonová, ocelová, dřevěná, kamenná nebo kombinovaná. Železobetonová schodiště mohou být monolitická, betonovaná na stavbě do bednění, nebo prefabrikovaná a montovaná z dílců. Ocelová schodiště mají nosníky a stupně z oceli či jiného materiálu. Dřevěná schodiště tvoří schodnice nebo jiné nosné prvky a dřevěné stupně.</p>
+<h3>6. Postup provádění monolitického železobetonového schodiště</h3>
+<ol><li>Podle projektu vyznačím výšky podlaží, podest a jednotlivých stupňů.</li><li>Zhotovím pevné a podepřené bednění schodišťové desky a stupňů.</li><li>Osadím výztuž podle výkresu, dodržím krytí a polohu výztuže.</li><li>Beton ukládám tak, aby nevznikaly dutiny; směs zhutním a povrch upravím.</li><li>Beton ošetřuji a bednění odstraním až po dosažení potřebné pevnosti.</li><li>Provedu konečnou povrchovou úpravu, například obklad, dlažbu, dřevo nebo stěrku, a osadím zábradlí.</li></ol>
+<div class="work"><h3>Otázka ze světa práce: Proč se odvádějí daně?</h3>
+<p>Daně jsou povinné platby státu a veřejným rozpočtům. Z vybraných daní se financují veřejné služby, které využíváme všichni. Patří sem školství, zdravotnictví, silnice, železnice, policie, hasiči, soudy, veřejná správa, sociální služby a další oblasti. Daně také pomáhají financovat chod obcí, krajů a státu.</p>
+<p>Mezi běžné daně patří daň z příjmů fyzických a právnických osob, daň z přidané hodnoty (DPH) a některé spotřební či majetkové daně. Zaměstnanci obvykle odvádějí daň z příjmů prostřednictvím zaměstnavatele, který provádí zálohy a za určitých podmínek roční zúčtování. Podnikatelé mají povinnosti podle typu činnosti a příjmů. Daně se odvádějí podle zákona a jejich správné placení přispívá k fungování společnosti.</p></div>
+</section>
+
+<section class="question" id="q13">
+<div class="qhead"><div class="qnum">Otázka 13 · Odborná část</div><h2>Stavební materiály – druhy, skladování a doprava</h2></div>
+<h3>1. Rozdělení stavebních materiálů</h3>
+<p>Stavební materiály jsou suroviny a výrobky používané pro zhotovení stavebních konstrukcí. Rozdělují se podle původu, složení a použití. Přírodní materiály zahrnují kámen, písek, štěrk a dřevo. Umělé materiály se vyrábějí průmyslově, například cihly, beton, keramika, sklo, kovy, plasty a izolační výrobky.</p>
+<h3>2. Základní skupiny</h3>
+<ul><li><strong>Zděné materiály:</strong> cihly, keramické bloky, pórobeton, vápenopískové prvky a kámen.</li><li><strong>Vázací a pojivové materiály:</strong> cement, vápno, sádra a maltové směsi.</li><li><strong>Betonářské materiály:</strong> cement, kamenivo, voda, přísady a ocelová výztuž.</li><li><strong>Dřevo a výrobky ze dřeva:</strong> řezivo, překližky, OSB desky a další desky.</li><li><strong>Kovy:</strong> ocel, hliník, měď a jejich výrobky.</li><li><strong>Izolační materiály:</strong> minerální vlna, EPS, XPS, pěny, fólie a další.</li><li><strong>Povrchové materiály:</strong> omítky, nátěry, obklady, dlažby a podlahové krytiny.</li></ul>
+<h3>3. Vlastnosti materiálů</h3>
+<p>Při výběru posuzujeme pevnost, tvrdost, objemovou hmotnost, nasákavost, tepelnou vodivost, mrazuvzdornost, požární odolnost, zvukovou pohltivost, trvanlivost a odolnost proti chemickým vlivům. Důležitá je také zpracovatelnost, rozměrová přesnost, kompatibilita s ostatními materiály a cena. Materiál musí odpovídat účelu konstrukce a požadavkům projektu.</p>
+<h3>4. Skladování materiálů</h3>
+<p>Materiály se skladují podle pokynů výrobce a tak, aby se nepoškodily, nezvlhly, neznečistily nebo neztratily své vlastnosti. Cement, sádra a suché maltové směsi se uchovávají v suchu, na paletách a v uzavřeném obalu. Cihly a bloky se ukládají stabilně na rovný podklad a chrání se před poškozením. Kamenivo se skladuje odděleně podle frakcí, aby nedošlo k promíchání a znečištění. Dřevo se ukládá na podložky, větrá se a chrání před deštěm. Izolace se chrání před vlhkostí, UV zářením a mechanickým poškozením. Barvy, lepidla a chemické výrobky se skladují v původních obalech podle bezpečnostního listu.</p>
+<h3>5. Doprava materiálů</h3>
+<p>Materiál se dopravuje ručně, kolečkem, paletovým vozíkem, vysokozdvižným vozíkem, jeřábem, nákladním automobilem nebo dopravníkem. Při dopravě se musí zabránit pádu, převrácení, rozbití a promíchání materiálů. Palety se zajišťují proti posunu a břemena se nepřetěžují. Při ruční manipulaci se používá správná technika zvedání a těžká břemena se přenášejí ve více osobách nebo mechanicky. Při práci s jeřábem smí vázat břemena a obsluhovat zařízení pouze osoby s potřebnou způsobilostí.</p>
+<h3>6. Hospodaření s materiálem</h3>
+<p>Na stavbě se materiál objednává podle výkazu výměr a postupu prací. Je vhodné kontrolovat dodávku, množství, druh, rozměry a případné poškození. Materiál se chrání před zbytečným odpadem a používá se podle technologického postupu. Zbytky a obaly se třídí a likvidují podle pravidel stavby a ochrany životního prostředí.</p>
+<div class="work"><h3>Otázka ze světa práce: Finanční rezerva domácnosti</h3>
+<p>Finanční rezerva je část peněz, kterou si domácnost odkládá pro nečekané výdaje nebo výpadek příjmu. Může se hodit při ztrátě zaměstnání, nemoci, poruše auta, opravě spotřebiče nebo jiné nenadálé situaci. Rezerva pomáhá zabránit tomu, abychom si museli na každou mimořádnou událost půjčovat.</p>
+<p>Nejprve si sestavím přehled pravidelných měsíčních výdajů. Potom se snažím pravidelně odkládat určitou část příjmu, třeba hned po výplatě. Za vhodný cíl se často považuje rezerva na několik měsíců nezbytných výdajů, ale její výše závisí na příjmech, rodině a jistotě zaměstnání. Peníze určené na rezervu by měly být bezpečně uložené a snadno dostupné. Rezerva není určena na běžné zbytečné nákupy, ale na důležité a neočekávané situace.</p></div>
+</section>
+
+<section class="question" id="q14">
+<div class="qhead"><div class="qnum">Otázka 14 · Odborná část</div><h2>Dokončující práce – obklady, podlahy a keramický obklad</h2></div>
+<h3>1. Vnitřní a vnější obklady</h3>
+<p>Obklady chrání povrch konstrukce a vytvářejí estetickou a snadno udržovatelnou vrstvu. Vnitřní obklady se používají hlavně v koupelnách, kuchyních a hygienických prostorách. Vnější obklady musí odolávat mrazu, vodě, teplotním změnám a povětrnosti. Materiálem může být keramika, přírodní kámen, sklo nebo jiné obkladové desky.</p>
+<h3>2. Příprava podkladu</h3>
+<p>Podklad musí být pevný, rovný, čistý, suchý nebo s předepsanou vlhkostí a bez prachu, mastnoty a nesoudržných vrstev. Nerovnosti se opraví vhodnou stěrkou nebo omítkou. Savost se upraví penetrací podle typu podkladu a lepidla. V mokrých prostorech se provede hydroizolační stěrka, těsnicí pásky v rozích a manžety kolem prostupů. Podklad musí být vhodný pro zatížení a druh obkladu.</p>
+<h3>3. Technologický postup keramického obkladu</h3>
+<ol><li>Rozměřím plochu, určím výchozí osu a rozmístění obkladů tak, aby nevznikaly nevhodně úzké dořezy.</li><li>Připravím lepidlo podle návodu a použiji vhodnou zubovou stěrku.</li><li>Lepidlo nanesu na podklad, případně i na rub dlaždice podle formátu a systému. Hřebeny vedu jedním směrem.</li><li>Obklady přikládám a přitlačuji; používám distanční křížky nebo nivelační systém pro pravidelné spáry.</li><li>Průběžně kontroluji rovinu, svislost, vodorovnost, šířku spár a návaznost vzoru.</li><li>Po vytvrzení lepidla vyspáruji spárovací hmotou. V rozích a dilatačních místech použiji pružný tmel, nikoli běžnou cementovou spárovací hmotu.</li><li>Po dokončení očistím povrch a chráním obklad do vytvrzení materiálů.</li></ol>
+<h3>4. Druhy podlah a jejich konstrukce</h3>
+<p>Podlahy se skládají z nosné konstrukce, případných izolačních vrstev, roznášecí vrstvy a nášlapné vrstvy. Podle umístění rozlišujeme podlahy na terénu, nad sklepem, mezi podlažími a venkovní. Nášlapnou vrstvu tvoří například keramická dlažba, dřevo, laminát, vinyl, PVC, koberec nebo litá stěrka.</p>
+<p>Typická podlaha na terénu může obsahovat zhutněné podloží, štěrkové lože, podkladní beton, hydroizolaci a ochranu proti radonu podle projektu, tepelnou izolaci, separační vrstvu, potěr a nášlapnou vrstvu. U stropu se řeší kročejová izolace, roznášecí vrstva a podlaha. Skladba se navrhuje podle vlhkosti, zatížení, tepelné ochrany a akustiky.</p>
+<h3>5. Druhy potěrů a podlahových vrstev</h3>
+<p>Cementové potěry jsou pevné a běžně používané, anhydritové potěry dobře rozvádějí teplo a vytvářejí rovný povrch, ale vyžadují ochranu před vlhkostí. Dále se používají suché podlahové systémy z desek. U všech potěrů se dodržují dilatace, tloušťky, rovinnost, doba zrání a zbytková vlhkost před pokládkou krytiny.</p>
+<h3>6. Kontrola a vady</h3>
+<p>Kontroluje se rovinnost, spáry, přilnavost, dutá místa, návaznost na zařizovací předměty a správné dilatace. Chyby vznikají zejména kvůli špatnému podkladu, nevhodnému lepidlu, nedodržení doby zpracování, nedostatečnému pokrytí rubu dlaždice nebo chybějící hydroizolaci.</p>
+<div class="work"><h3>Otázka ze světa práce: Jak se připravím na přijímací pohovor do zaměstnání?</h3>
+<p>Před pohovorem si zjistím základní informace o firmě, její činnosti, místě pracoviště a nabízené pozici. Připravím si životopis a doklady o vzdělání, případně potvrzení o praxi a osvědčení. Promyslím si, co umím, jaké práce jsem dělal ve škole nebo na praxi a proč chci u firmy pracovat.</p>
+<p>Na pohovor přijdu včas, vhodně oblečený a slušně upravený. Pozdravím, představím se, mluvím pravdivě a srozumitelně. Mohou se mě ptát na vzdělání, zkušenosti, pracovní dobu, nástup, mzdu, ochotu dojíždět a schopnost pracovat v týmu. Je dobré připravit si vlastní otázky, například na náplň práce, pracovní pomůcky, zaškolení, pracovní dobu, mzdu a bezpečnostní vybavení. Po pohovoru poděkuji za čas a počkám na domluvenou odpověď.</p></div>
+</section>
+
+<section class="question" id="q15">
+<div class="qhead"><div class="qnum">Otázka 15 · Odborná část</div><h2>Převislé konstrukce – balkony, arkýře, římsy a železobetonový věnec</h2></div>
+<h3>1. Převislé konstrukce a jejich účel</h3>
+<p>Převislá konstrukce je část stavby, která přesahuje před líc podpěrné konstrukce. Patří sem balkony, arkýře, římsy, přesahy střech a další prvky. Mohou rozšiřovat užitný prostor, chránit fasádu před deštěm, stínit okna nebo dotvářet vzhled budovy. Protože jsou často vystaveny povětrnosti a působí na ně ohybové síly, musí být správně navrženy, vyztuženy, odvodněny a tepelně odděleny podle konstrukčního řešení.</p>
+<h3>2. Druhy převislých konstrukcí</h3>
+<ul><li><strong>Balkon:</strong> otevřená plošina vystupující z obvodové stěny, přístupná z místnosti; má podlahu, nosnou konstrukci, zábradlí a odvodnění.</li><li><strong>Arkýř:</strong> vystupující část místnosti nebo fasády, často prosklená; může být podepřená nebo konzolová.</li><li><strong>Římsa:</strong> vodorovný vystupující prvek fasády, který může chránit stěnu před stékající vodou a členit průčelí.</li><li><strong>Konzola:</strong> nosný prvek vetknutý nebo upevněný na jedné straně, který nese převislé zatížení.</li></ul>
+<h3>3. Technologie provádění říms</h3>
+<p>Římsa může být zděná, betonová, železobetonová, kamenná nebo z prefabrikovaných dílců. Při zdění se jednotlivé vrstvy postupně vysazují podle projektu a pravidel pro stabilitu; přesah nesmí překročit dovolené hodnoty. U betonové římsy se připraví bednění s přesným tvarem a spádem, osadí se výztuž podle výkresu, beton se uloží, zhutní a ošetří. Povrch musí být odolný proti vodě a mrazu. Důležité jsou okapní drážky, oplechování nebo jiné řešení, které odvádí vodu od fasády.</p>
+<h3>4. Balkony a jejich konstrukce</h3>
+<p>Balkon může být železobetonová konzolová deska, prefabrikovaný dílec nebo samostatná konstrukce kotvená do stavby. U starších konstrukcí bývá balkonová deska pokračováním stropní desky, což může vytvářet výrazný tepelný most. Moderní řešení používá systémové prvky pro přerušení tepelného mostu nebo samostatné podepření. Balkon musí mít spád od budovy, funkční hydroizolaci, odvodnění, bezpečné zábradlí a správně provedené napojení na dveřní práh.</p>
+<h3>5. Železobetonový ztužující věnec</h3>
+<p>Železobetonový věnec je vodorovný ztužující prvek, který obvykle probíhá po obvodu budovy v úrovni stropu nebo střechy. Spojuje zdivo, pomáhá roznést zatížení a zvyšuje prostorovou tuhost stavby. Může sloužit k zakotvení stropní nebo střešní konstrukce. Věnec je tvořen betonem a ocelovou výztuží. Jeho rozměry, výztuž a návaznosti určuje statický návrh.</p>
+<h3>6. Postup provádění železobetonového věnce</h3>
+<ol><li>Připravím zdivo a ověřím výškovou úroveň, rozměry a návaznost na strop nebo střechu.</li><li>Zhotovím bednění nebo použiji systémové věncovky. Bednění musí být pevné, těsné a správně podepřené.</li><li>Osadím výztuž podle výkresu. Dodržím průměry, počet prutů, třmínky, přesahy, kotvení a krytí výztuže.</li><li>Prostupy a kotevní prvky připravím před betonáží; dodatečné zásahy do výztuže nejsou dovoleny bez souhlasu projektanta.</li><li>Beton ukládám plynule, zhutním a upravím horní povrch do požadované roviny.</li><li>Beton ošetřuji proti vysychání, mrazu a dalším nepříznivým vlivům. Bednění odstraním až po dosažení potřebné pevnosti.</li></ol>
+<p>U věnce je důležité správné napojení výztuže v rozích a kříženích, souvislost konstrukce a omezení tepelných mostů. Chyby ve výztuži nebo betonáži mohou způsobit trhliny a poruchy zdiva.</p>
+<div class="work"><h3>Otázka ze světa práce: Na co se mám zeptat, než nastoupím do zaměstnání?</h3>
+<p>Před nástupem si potřebuji ujasnit podmínky práce. Zeptám se, jaká bude přesná pracovní náplň, kde budu pracovat, kdo bude můj nadřízený a kdo mě zaučí. Zajímá mě pracovní doba, směny, přestávky, možnost přesčasů, práce o víkendech a způsob evidence pracovní doby.</p>
+<p>Důležité je znát výši mzdy, zda jde o hrubou nebo čistou částku, termín výplaty, případné prémie a příplatky. Ověřím si, zda dostanu písemnou pracovní smlouvu, na jakou dobu se uzavírá, jaká bude zkušební doba a místo výkonu práce. Zeptám se také na pracovní oděv, obuv, ochranné pomůcky, nářadí, dopravu na stavbu, stravování a případné ubytování. U stavební práce je zásadní zaškolení BOZP, zdravotní prohlídka, pokud je vyžadována, a jasné pokyny pro bezpečný výkon práce. Před podpisem si smlouvu v klidu přečtu a požádám o vysvětlení nejasných bodů. Kopii podepsaných dokumentů si ponechám.</p></div>
+</section>
+<div class="pager" aria-label="Přepínání stránek">
+<button class="btn secondary" id="prevBtn" type="button">← Předchozí</button>
+<div class="pager-info"><span id="pageInfo"></span><div class="small swipe-hint">Listuj přejetím prstu doleva / doprava</div></div>
+<button class="btn" id="nextBtn" type="button">Další →</button>
+</div>
+<footer>Studijní podklad pro obor Zedník – Zednické práce 1 · Vytvořeno jako samostatný HTML5 soubor</footer>
+</main>
+</div>
+<script>
+(function(){
+ var main=document.querySelector('main');
+ var pages=[].slice.call(document.querySelectorAll('main > .intro, main > .question'));
+ var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]'));
+ var prevBtn=document.getElementById('prevBtn'),nextBtn=document.getElementById('nextBtn'),info=document.getElementById('pageInfo');
+ var total=pages.length-1,cur=-1;
+
+ function idxFromHash(){
+  var h=decodeURIComponent(location.hash.slice(1));
+  for(var i=0;i<pages.length;i++){if(pages[i].id===h)return i;}
+  return 0;
+ }
+ function scrollTop(){
+  var top=main.getBoundingClientRect().top+window.pageYOffset-14;
+  window.scrollTo({top:Math.max(0,top)});
+ }
+ function show(i,doScroll){
+  i=Math.max(0,Math.min(pages.length-1,i));
+  pages.forEach(function(p,k){p.classList.toggle('active',k===i);});
+  links.forEach(function(a){
+   var on=a.getAttribute('href')==='#'+pages[i].id;
+   a.classList.toggle('active',on);
+   if(on){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}
+  });
+  prevBtn.disabled=(i===0);
+  nextBtn.disabled=(i===pages.length-1);
+  info.textContent=(i===0)?'Úvod':'Otázka '+i+' / '+total;
+  cur=i;
+  if(doScroll){scrollTop();}
+ }
+ function go(i){
+  i=Math.max(0,Math.min(pages.length-1,i));
+  if(i===cur){scrollTop();return;}
+  try{history.pushState(null,'','#'+pages[i].id);}catch(e){}
+  show(i,true);
+ }
+
+ links.forEach(function(a){
+  a.addEventListener('click',function(e){
+   var id=a.getAttribute('href').slice(1);
+   for(var i=0;i<pages.length;i++){
+    if(pages[i].id===id){e.preventDefault();go(i);return;}
+   }
+  });
+ });
+ prevBtn.addEventListener('click',function(){go(cur-1);});
+ nextBtn.addEventListener('click',function(){go(cur+1);});
+ window.addEventListener('popstate',function(){show(idxFromHash(),true);});
+ window.addEventListener('hashchange',function(){show(idxFromHash(),true);});
+
+ /* Klávesnice: šipky vlevo / vpravo */
+ document.addEventListener('keydown',function(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var t=e.target&&e.target.tagName;
+  if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='ArrowRight'){go(cur+1);}
+  else if(e.key==='ArrowLeft'){go(cur-1);}
+ });
+
+ /* Swipe na mobilu: doleva = další, doprava = předchozí */
+ var sx=null,sy=0,st=0;
+ main.addEventListener('touchstart',function(e){
+  if(e.touches.length!==1){sx=null;return;}
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
+ },{passive:true});
+ main.addEventListener('touchcancel',function(){sx=null;},{passive:true});
+ main.addEventListener('touchend',function(e){
+  if(sx===null)return;
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-st<800){
+   go(cur+(dx<0?1:-1));
+  }
+ },{passive:true});
+
+ show(idxFromHash(),false);
+})();
+</script>
+</body>
+</html>
