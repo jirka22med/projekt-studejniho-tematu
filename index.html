@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Studijní materiál k závěrečným zkouškám oboru Zedník – Zednické práce 1.">
+<meta name="theme-color" content="#123b5a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zedník">
 <title>Zedník – Závěrečné zkoušky | Studijní materiál</title>
 <style>
 :root{--ink:#202832;--muted:#586575;--blue:#174a70;--pale:#eaf1f6;--line:#d7e0e7;--gold:#e5a83b}
@@ -24,6 +28,23 @@ footer{text-align:center;color:var(--muted);padding:22px}
 /* ===== Stránkování: jedna otázka = jedna stránka ===== */
 main{scroll-margin-top:14px}
 nav a.active{background:var(--blue);color:#fff;font-weight:650}
+/* ===== Sklápěcí panel s obsahem ===== */
+.wrap{transition:grid-template-columns .25s ease}
+.nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.nav-head h2{margin:0}
+.nav-toggle{flex:none;min-width:34px;height:34px;padding:0 10px;border:0;border-radius:8px;background:var(--pale);color:var(--blue);font-weight:700;font-size:.9rem;cursor:pointer}
+.nav-toggle:hover{filter:brightness(.95)}
+@media(min-width:851px){
+ .wrap.nav-collapsed{grid-template-columns:62px minmax(0,1fr)}
+ .wrap.nav-collapsed nav{padding:14px 11px;overflow:hidden}
+ .wrap.nav-collapsed nav a,.wrap.nav-collapsed nav h2{display:none}
+ .wrap.nav-collapsed .nav-head{margin:0;justify-content:center}
+}
+@media(max-width:850px){
+ .nav-head{grid-column:1/-1;margin:0 0 4px}
+ .wrap.nav-collapsed nav a{display:none}
+ .wrap.nav-collapsed .nav-head{margin:0}
+}
 .js-pages .intro:not(.active),.js-pages .question:not(.active){display:none}
 .js-pages .question{min-height:0}
 .js-pages .intro.active,.js-pages .question.active{animation:pgIn .25s ease}
@@ -31,11 +52,64 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px}
 .pager .btn{min-width:130px}.pager .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
 .pager-info{flex:1;text-align:center;color:var(--muted);font-weight:650}
-.fs-btn{margin-left:auto}
+.actions-right{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .swipe-hint{display:none;font-weight:400}
 @media(hover:none){.swipe-hint{display:block}}
 @media(max-width:560px){.pager .btn{min-width:0;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.js-pages .intro.active,.js-pages .question.active{animation:none}}
+/* ===== Spodní ovládací lišta na mobilu ===== */
+:root{--bar-bg:#eef2f5}
+@media(max-width:850px){
+ .pager{position:sticky;bottom:0;z-index:30;margin:0 -18px;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bar-bg);border-top:1px solid var(--line);box-shadow:0 -6px 16px #0000001f}
+ .pager .btn{padding:12px 16px}
+}
+@media(max-width:560px){.swipe-hint{display:none!important}}
+
+/* ===== Motivy: tmavý a LCARS (jen na obrazovce, tisk zůstává světlý) ===== */
+@media screen{
+ html[data-theme="dark"]{color-scheme:dark;--ink:#e4ebf1;--muted:#a3b3c2;--blue:#7bbdf0;--pale:#1f2f3d;--line:#2c3d4d;--bar-bg:#0e151c}
+ html[data-theme="dark"] body{background:#0e151c}
+ html[data-theme="dark"] header{background:linear-gradient(125deg,#0b2438,#14405c)}
+ html[data-theme="dark"] nav,html[data-theme="dark"] .intro,html[data-theme="dark"] .question{background:#17222d;box-shadow:none}
+ html[data-theme="dark"] nav a{color:#c3d3e0}
+ html[data-theme="dark"] nav a:hover,html[data-theme="dark"] nav a:focus{background:var(--pale);color:var(--blue)}
+ html[data-theme="dark"] nav a.active{background:#2d6fa3;color:#fff}
+ html[data-theme="dark"] .question h2{color:#cfe6f8}
+ html[data-theme="dark"] .btn{background:#2d6fa3}
+ html[data-theme="dark"] .btn.secondary{background:#243545;color:#cfe0ee}
+ html[data-theme="dark"] .work{background:#1a2733}
+ html[data-theme="dark"] .work h3{color:#f0c36d}
+ html[data-theme="dark"] .tip{background:#2a2414;border-color:#5a4a1e}
+
+ html[data-theme="lcars"]{color-scheme:dark;--ink:#f3e3cc;--muted:#c9a77a;--blue:#ff9c00;--pale:#2a1a3a;--line:#ff9c0066;--gold:#cc99cc;--bar-bg:#000;
+  --lcars-font:"Arial Narrow","Roboto Condensed","Helvetica Neue Condensed","sans-serif-condensed",Arial,sans-serif}
+ html[data-theme="lcars"] body{background:#000}
+ html[data-theme="lcars"] header{background:#000;color:#ffcc99;border-left:34px solid #ff9c00;border-bottom:14px solid #cc6699;border-bottom-left-radius:70px}
+ html[data-theme="lcars"] header h1{color:#ff9c00;text-transform:uppercase;letter-spacing:.06em;font-family:var(--lcars-font)}
+ html[data-theme="lcars"] header p{color:#ffcc99}
+ html[data-theme="lcars"] nav,html[data-theme="lcars"] .intro,html[data-theme="lcars"] .question{background:#0a0a12;border:0;border-left:16px solid #ff9c00;border-radius:28px 8px 8px 28px;box-shadow:none}
+ html[data-theme="lcars"] nav{border-left-color:#cc99cc}
+ html[data-theme="lcars"] nav h2,html[data-theme="lcars"] .intro h2,html[data-theme="lcars"] .qnum{font-family:var(--lcars-font);text-transform:uppercase;letter-spacing:.08em}
+ html[data-theme="lcars"] .qnum{color:#cc99cc}
+ html[data-theme="lcars"] .question h2{color:#ff9c00;text-transform:uppercase;letter-spacing:.03em;font-family:var(--lcars-font)}
+ html[data-theme="lcars"] .question h3{color:#99ccff;font-family:var(--lcars-font);text-transform:uppercase;letter-spacing:.05em}
+ html[data-theme="lcars"] .qhead{border-bottom:6px solid #ff9c00;border-radius:0 0 12px 0}
+ html[data-theme="lcars"] nav a{background:#cc99cc;color:#000;border-radius:999px;margin:4px 0;padding:7px 16px;font-family:var(--lcars-font);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+ html[data-theme="lcars"] nav a:nth-of-type(4n+1){background:#ff9c00}
+ html[data-theme="lcars"] nav a:nth-of-type(4n+2){background:#cc99cc}
+ html[data-theme="lcars"] nav a:nth-of-type(4n+3){background:#9999ff}
+ html[data-theme="lcars"] nav a:nth-of-type(4n+4){background:#ffcc99}
+ html[data-theme="lcars"] nav a:hover,html[data-theme="lcars"] nav a:focus{filter:brightness(1.15);color:#000}
+ html[data-theme="lcars"] nav a.active{background:#fff;color:#000;box-shadow:0 0 0 3px #ff9c00}
+ html[data-theme="lcars"] .btn{background:#ff9c00;color:#000;border-radius:999px;padding:10px 20px;font-family:var(--lcars-font);text-transform:uppercase;letter-spacing:.06em}
+ html[data-theme="lcars"] .btn.secondary{background:#cc99cc;color:#000}
+ html[data-theme="lcars"] .nav-toggle{background:#ff9c00;color:#000;border-radius:999px}
+ html[data-theme="lcars"] .work{background:#150d20;border-left-color:#cc99cc;border-radius:0 16px 16px 0}
+ html[data-theme="lcars"] .work h3{color:#ffcc99}
+ html[data-theme="lcars"] .tip{background:#0d0d1c;border-color:#9999ff}
+ html[data-theme="lcars"] .pager-info{font-family:var(--lcars-font);text-transform:uppercase;letter-spacing:.08em;color:#ffcc99}
+ html[data-theme="lcars"] footer{color:#cc99cc}
+}
 @page{size:A4;margin:15mm 16mm 16mm}
 @media print{
  body{background:white;font:9.5pt/1.38 Georgia,"Times New Roman",serif;color:#111}
@@ -54,7 +128,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
  a{color:inherit;text-decoration:none}
 }
 </style>
-<script>document.documentElement.className+=" js-pages"</script>
+<script>document.documentElement.className+=" js-pages";try{var t=localStorage.getItem("zednikTheme");if(!t&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}if(t==="dark"||t==="lcars"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -63,7 +137,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 </header>
 <div class="wrap">
 <nav aria-label="Navigace otázkami">
-<h2>Obsah – 15 otázek</h2>
+<div class="nav-head"><h2>Obsah – 15 otázek</h2><button class="nav-toggle" id="navToggle" type="button" aria-expanded="true">◀</button></div>
 <a href="#uvod">Úvod</a><a href="#q1">1. Cihlené zdivo</a><a href="#q2">2. Tepelné izolace</a>
 <a href="#q3">3. Komíny</a><a href="#q4">4. Lešení</a>
 <a href="#q5">5. Základy a zemní práce</a><a href="#q6">6. Beton</a>
@@ -77,7 +151,11 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 <div class="actions">
 <button class="btn" onclick="window.print()">Vytisknout celý materiál / uložit jako PDF</button>
 <button class="btn secondary" onclick="document.querySelectorAll('.question').forEach(x=>x.open=true);window.print()">Tisk – všech 15 okruhů</button>
-<button class="btn secondary fs-btn" id="fsBtn" type="button" hidden aria-pressed="false">⛶ Celá obrazovka</button>
+<div class="actions-right">
+<button class="btn secondary" id="themeBtn" type="button">☀ Světlé</button>
+<button class="btn secondary" id="fsBtn" type="button" hidden aria-pressed="false">⛶ Celá obrazovka</button>
+<button class="btn" id="installBtn" type="button" hidden>📲 Nainstalovat</button>
+</div>
 </div>
 <section class="intro" id="uvod">
 <h2>Jak s materiálem pracovat</h2>
@@ -384,7 +462,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
 <div class="pager-info"><span id="pageInfo"></span><div class="small swipe-hint">Listuj přejetím prstu doleva / doprava</div></div>
 <button class="btn" id="nextBtn" type="button">Další →</button>
 </div>
-<footer>Studijní podklad pro obor Zedník – Zednické práce 1 · Vytvořeno jako samostatný HTML5 soubor</footer>
+<footer>Studijní podklad pro obor Zedník – Zednické práce 1 · Vytvořeno jako samostatný HTML5 soubor<span id="offlineBadge" hidden> · ✔ K dispozici offline</span></footer>
 </main>
 </div>
 <script>
@@ -429,7 +507,7 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
   a.addEventListener('click',function(e){
    var id=a.getAttribute('href').slice(1);
    for(var i=0;i<pages.length;i++){
-    if(pages[i].id===id){e.preventDefault();go(i);return;}
+    if(pages[i].id===id){e.preventDefault();if(mq.matches){setNav(true,false);}go(i);return;}
    }
   });
  });
@@ -484,6 +562,70 @@ nav a.active{background:var(--blue);color:#fff;font-weight:650}
   document.addEventListener('fullscreenchange',fsSync);
   document.addEventListener('webkitfullscreenchange',fsSync);
  }
+
+ /* Vzhled: světlý / tmavý / LCARS */
+ var themeBtn=document.getElementById('themeBtn');
+ var THEMES=['light','dark','lcars'];
+ var THEME_LABEL={light:'☀ Světlé',dark:'🌙 Tmavé',lcars:'🖖 LCARS'};
+ var THEME_COLOR={light:'#123b5a',dark:'#0b2438',lcars:'#000000'};
+ function getTheme(){var t=document.documentElement.getAttribute('data-theme');return(t==='dark'||t==='lcars')?t:'light';}
+ function applyTheme(t,save){
+  if(t==='light'){document.documentElement.removeAttribute('data-theme');}else{document.documentElement.setAttribute('data-theme',t);}
+  themeBtn.textContent=THEME_LABEL[t];
+  themeBtn.title='Vzhled: '+THEME_LABEL[t]+' (kliknutím přepneš)';
+  var mt=document.querySelector('meta[name="theme-color"]');
+  if(mt){mt.setAttribute('content',THEME_COLOR[t]);}
+  if(save){try{localStorage.setItem('zednikTheme',t);}catch(e){}}
+ }
+ themeBtn.addEventListener('click',function(){
+  applyTheme(THEMES[(THEMES.indexOf(getTheme())+1)%THEMES.length],true);
+ });
+ applyTheme(getTheme(),false);
+
+ /* Offline režim a instalace (funguje po nahrání na http/https) */
+ var installBtn=document.getElementById('installBtn');
+ var deferredPrompt=null;
+ window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredPrompt=e;
+  if(installBtn){installBtn.hidden=false;}
+ });
+ if(installBtn){
+  installBtn.addEventListener('click',function(){
+   if(!deferredPrompt){return;}
+   deferredPrompt.prompt();
+   deferredPrompt.userChoice.then(function(){deferredPrompt=null;installBtn.hidden=true;});
+  });
+ }
+ window.addEventListener('appinstalled',function(){if(installBtn){installBtn.hidden=true;}});
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  var mf=document.createElement('link');mf.rel='manifest';mf.href='manifest.webmanifest';document.head.appendChild(mf);
+  var ai=document.createElement('link');ai.rel='apple-touch-icon';ai.href='apple-touch-icon.png';document.head.appendChild(ai);
+  navigator.serviceWorker.register('sw.js')
+   .then(function(){return navigator.serviceWorker.ready;})
+   .then(function(){var b=document.getElementById('offlineBadge');if(b){b.hidden=false;}})
+   .catch(function(){});
+ }
+
+ /* Sklápěcí panel s obsahem */
+ var wrap=document.querySelector('.wrap');
+ var navToggle=document.getElementById('navToggle');
+ var mq=window.matchMedia('(max-width:850px)');
+ var NAV_KEY='zednikNavCollapsed';
+ function readNav(){try{return localStorage.getItem(NAV_KEY);}catch(e){return null;}}
+ function setNav(collapsed,save){
+  var m=mq.matches;
+  wrap.classList.toggle('nav-collapsed',collapsed);
+  navToggle.setAttribute('aria-expanded',collapsed?'false':'true');
+  navToggle.textContent=collapsed?(m?'▼ Rozbalit':'☰'):(m?'▲ Skrýt':'◀');
+  navToggle.title=collapsed?'Rozbalit panel s obsahem':'Skrýt panel s obsahem';
+  if(save&&!m){try{localStorage.setItem(NAV_KEY,collapsed?'1':'0');}catch(e){}}
+ }
+ navToggle.addEventListener('click',function(){
+  setNav(!wrap.classList.contains('nav-collapsed'),true);
+ });
+ var onMq=function(){setNav(mq.matches?true:readNav()==='1',false);};
+ if(mq.addEventListener){mq.addEventListener('change',onMq);}else if(mq.addListener){mq.addListener(onMq);}
+ setNav(mq.matches?true:readNav()==='1',false);
 
  show(idxFromHash(),false);
 })();
