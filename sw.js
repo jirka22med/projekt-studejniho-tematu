@@ -1,9 +1,9 @@
 /* Service worker – offline režim pro studijní materiál Zedník.
    Při změně souborů zvyš číslo verze (CACHE), ať se stará cache nahradí. */
-const CACHE = 'zednik-v1';
+const CACHE = 'zednik-v2';
 const CORE = [
   './',
-  './zednik-zaverecne-zkousky.html',
+  './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -51,8 +51,8 @@ self.addEventListener('fetch', function (e) {
       return net.then(function (res) {
         if (res) return res;
         if (r.mode === 'navigate') {
-          return c.match('./zednik-zaverecne-zkousky.html').then(function (f) {
-            return f || c.match('./');
+          return c.match('./').then(function (f) {
+            return f || c.match('./index.html');
           }).then(function (f) {
             return f || new Response('Offline', { status: 503, statusText: 'Offline' });
           });
